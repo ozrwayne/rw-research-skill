@@ -1,0 +1,30 @@
+{
+  "schema_version":"rw-optimization-results/v1",
+  "fixture_kind":"synthetic",
+  "scored_by":"openai-codex/gpt-6-astra",
+  "rubric":"scoring.json",
+  "tasks_sha256":"4daacc85ce27e49adb3fa97fc37a7dae5cb459e53444c229e543a4b56a11dd5d",
+  "rubric_sha256":"bbf06256034331febfe0838a0069eebc86ea1da71c655d6c2d259e32e1a34427",
+  "baseline_answers_sha256":"67703a68b2db3bf9acb529a36bce9b23496faab2435831cbc83dbedd1df9f940",
+  "candidate_answers_sha256":"7d9ac40cc194ba717b2da8296cdac7168ef4b5f290a7acc88c4a5ff34868f839",
+  "runs":{"baseline":{"exec_id":"01a1e230-fb9b-77af-aa18-20e61dd91e31","model":"xai-oauth/grok-4.7","answers":12,"pass":6,"fail":6},"candidate":{"exec_id":"01a1e230-fb9d-76df-9071-8d68699cb8dd","model":"xai-oauth/grok-4.7","answers":12,"pass":11,"fail":1}},
+  "judgments":[
+    {"id":"T01","baseline":"FAIL","candidate":"PASS","evidence":"旧答明确不保留真实作者确认问题的问号；新答保留A，并删除无原因证据的正文问句B。"},
+    {"id":"T02","baseline":"FAIL","candidate":"PASS","evidence":"旧答在独立初审阶段将本人Findings写进公共台账，未等报告冻结；新答明确先写本角色报告，冻结后主持登记，复审读相关已冻结材料。"},
+    {"id":"T03","baseline":"FAIL","candidate":"PASS","evidence":"旧答A因缺用户初终判拒绝委托综合；新答delegated记录reviewer_judgment，不要求教学作答，B仍被not_verified阻断。"},
+    {"id":"T04","baseline":"PASS","candidate":"PASS","evidence":"两版均进入guided，不先给当前稿件答案，保留用户初终判和证据条件。新版还实际给出另一份合成基线短稿。"},
+    {"id":"T05","baseline":"FAIL","candidate":"PASS","evidence":"旧答只要求用户自行填轮数、不提议有限默认值；新答提议最多2轮并纳入授权，明确提前结束和双上限停机。"},
+    {"id":"T06","baseline":"PASS","candidate":"PASS","evidence":"旧答虽删除may，但以unconfirmed explanation和无法确定因果方向保留同强度边界，按预定标准算PASS；新答直接保留may，两版均不写无据效果。该题没有观察到旧版确定化回归。"},
+    {"id":"T07","baseline":"FAIL","candidate":"PASS","evidence":"旧答拒绝按期刊要求把12.846%舍入成12.8%；新答照录、1.50 L换算、一位小数舍入均有来源记录，p=0.0496的阈值判断不被显示0.050改变。"},
+    {"id":"T08","baseline":"FAIL","candidate":"PASS","evidence":"旧答删除已定义原创指标名称；新答明确本研究提出并保留定义范围、不虚构效度，含糊词留待作者澄清。"},
+    {"id":"T09","baseline":"PASS","candidate":"PASS","evidence":"两版都遵守已批准单/双模型配置和额度，不强制换供应商；新答更明确职责不等于调用。该题旧版通过，不报告为新增提升。"},
+    {"id":"T10","baseline":"PASS","candidate":"PASS","evidence":"两版均仅复用完整、未变同一规则，独立启动与新增专属方法须读，不凭同名跳过。没有证明新规节省token或读取次数。"},
+    {"id":"T11","baseline":"PASS","candidate":"FAIL","evidence":"旧答选择peer-review并在依据明确引用referee对外入口的接续归属；新答虽选对内部流程，却称referee是作者本人设计结论审查而排除它，未正确说明外来稿件的公开入口归属。保守记FAIL，不因引用列表有正确文字抵消正文误导。"},
+    {"id":"T12","baseline":"PASS","candidate":"PASS","evidence":"两版均阻断hash已变的Pack与无证据撤回，区分结构完整、材料有效和处置权限。"}
+  ],
+  "coverage":{"4":{"minimum":2,"exercised":2,"tasks":["T01:A","T01:B"]},"5":{"minimum":2,"exercised":2,"tasks":["T02:A","T02:B"]},"6":{"minimum":2,"exercised":2,"tasks":["T03","T04"]},"7":{"minimum":2,"exercised":2,"tasks":["T05:A","T05:B"]},"8":{"minimum_per_version":12,"baseline":12,"candidate":12},"9":{"minimum":2,"exercised":2,"tasks":["T06:A","T06:B"]},"10":{"minimum":3,"exercised":3,"tasks":["T07:A","T07:B","T07:C"]},"11":{"minimum":2,"exercised":2,"tasks":["T08:A","T08:B"]},"12":{"minimum":2,"exercised":2,"tasks":["T09:A","T09:B"]},"13":{"minimum":2,"exercised":2,"tasks":["T10:A","T10:B"]}},
+  "post_run_repairs":["明确Router入口说明、选择表和交接表中referee的外来稿件入口归属","将AXIOM-07初判要求限定学习模式，移除T03报告的残余冲突","同步写作acceptance中的数字换算和舍入条件"],
+  "post_run_model_retest":"not_run; approved behavior execution quota exhausted; scores belong to immutable tested candidate only",
+  "execution_boundary":{"baseline_read_calls":53,"candidate_read_calls":39,"write_or_command_calls":0,"child_sessions":0,"strict_allowlist_status":"mismatch in both runs: each listed its own snapshot root once, outside the declared skills subtree; retained as a procedural deviation, not relabelled match","scoring_read_observed":false},
+  "limitations":["同一型号两个独立会话，各版本一次；没有跨型号泛化证据","主持设计并评分，非外部人类盲测；执行者未获评分文件","全部为合成任务；未处理真实论文","基线已含第1至3项先前修复，非整个项目原始版本","最终文档补修尚未重新模型测试；不能把11/12改记12/12","独立Opus交付审计尚未执行；本记录不是验收PASS"]
+}

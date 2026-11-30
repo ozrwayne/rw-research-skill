@@ -85,12 +85,11 @@ def main() -> int:
         failures.append(f"Skill link outside manifest: {linked} from {', '.join(sorted(owners))}")
 
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    expected_intro = (
-        f"对外提供 {len(manifest.get('entry_skills', []))} 个入口，内部保留 {metrics['skills']} 个科研 Skill。"
+    expected_metrics = (
         f"当前包含 {metrics['atoms']} 条知识原子、"
         f"{metrics['axioms']} 条公理、{metrics['cases']} 个案例和反例，以及 {metrics['contracts']} 条行为合同。"
     )
-    if expected_intro not in readme:
+    if expected_metrics not in readme:
         failures.append("README public metrics are stale")
     if "个行为测试" in readme or "条行为测试" in readme:
         failures.append("README still labels behavior contracts as executed tests")

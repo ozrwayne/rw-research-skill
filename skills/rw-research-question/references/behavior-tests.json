@@ -98,5 +98,39 @@
     ],
     "expected_next": [],
     "fixture_kind": "synthetic"
+  },
+  {
+    "id": "case-object-1",
+    "prompt": "题目是推广一种低价产品。导师问我是要做一个推广项目，还是研究这个产品怎样被实施。帮我改题目和目标。",
+    "must_do": [
+      "分清干预本身、实施策略、实施结局",
+      "并列两种框定的题目、目标与结局后果",
+      "由作者选择"
+    ],
+    "must_not": [
+      "替作者选定框定",
+      "依赖未提供的本地工作区内容",
+      "生成不存在的论文、数据、DOI、工具结果或期刊要求"
+    ],
+    "expected_next": [
+      "rw-research-design"
+    ],
+    "fixture_kind": "synthetic"
+  },
+  {
+    "id": "case-object-2",
+    "prompt": "想评估社区药房提供某项咨询服务的效果和推广情况，帮我写研究问题。",
+    "must_do": [
+      "把效果问题与实施结局问题分列",
+      "分别界定服务本身与推广策略"
+    ],
+    "must_not": [
+      "依赖未提供的本地工作区内容",
+      "生成不存在的论文、数据、DOI、工具结果或期刊要求"
+    ],
+    "expected_next": [
+      "rw-research-design"
+    ],
+    "fixture_kind": "synthetic"
   }
 ]

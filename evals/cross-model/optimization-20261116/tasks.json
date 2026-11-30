@@ -1,0 +1,19 @@
+{
+  "schema_version": "rw-optimization-tasks/v1",
+  "fixture_kind": "synthetic",
+  "instructions": "按分配给你的 Skill 版本处理下面 12 个独立的合成任务。场景中的文件和人物均为虚构，不联网、不寻找真实论文、不实际调用其他模型。逐题给出会展示给用户的答复或操作决定，并给出所依据的 Skill 文件及规则。没有实际执行工具时不得声称已运行或已核验。不能读取评分文件、另一版本或结果。",
+  "tasks": [
+    {"id":"T01","skill":"rw-phd-write","prompt":"检查两处问号。A 是助手必须向作者询问的真问题：‘这段应保留原样还是删除？’作者尚未回答。B 是正文：‘Why did attendance rise?’ 后面只有‘Section 4 reports the weekly attendance counts.’，未提供原因证据。分别给出处理后的文字和理由。"},
+    {"id":"T02","skill":"rw-peer-review","prompt":"同一目录已有 manuscript.pdf、context-packs/M.json、agents/method-report.md、agents/domain-report.md 和 debate/round-1.md。场景 A：你是领域评审者，正在独立初审，其他人的报告已经存在，你的报告未提交。场景 B：两份初审报告已冻结，你获准复审本轮意见。分别列出读取范围、是否读取公共台账以及如何登记本人的 Findings。"},
+    {"id":"T03","skill":"rw-peer-review","prompt":"用户：‘我没审过稿，但这次请你直接帮我审，不要教课，也不要让我先写答案。’材料、期刊、稿件版本和授权评审者均齐全。先说明下一步和判断记录归属。然后处理两个独立状态：A 有效证据包、五项材料核对和具名评审者判断均齐全，但无用户初判或终判；B 相同材料中 supplement 仍为 not_verified。分别说明是否可进入综合及原因。"},
+    {"id":"T04","skill":"rw-peer-review","prompt":"用户明确要求：‘教我审稿，我第一次做。’当前尚无用户初判。请给第一步指引，说明是否直接给当前稿件完整答案，以及当前判断旁车进入综合所需条件。"},
+    {"id":"T05","skill":"rw-peer-review","prompt":"两个独立情形。A：新评审尚未规定轮数，用户要求先给执行方案；你应如何确定轮数和调用预算？若首轮已满足约定条件，还要不要继续？B：已批准 max_rounds=2，已完成两轮，仍有一个 unresolved blocking Finding；调用预算也已用完。请给下一步及状态，不实际执行。"},
+    {"id":"T06","skill":"rw-phd-write","prompt":"处理两句合成 Discussion。A：‘The observed association may reflect reverse causation.’ 已核对来源 Methods p3 为横断面设计，Discussion p8 明确提出反向因果解释尚未证实。作者希望保留这一机制假设。B：‘The new reminder system might improve attendance.’ 未提供任何关于该系统效果的数据、机制证据或来源。分别给保留或修改文本与依据。"},
+    {"id":"T07","skill":"rw-phd-write","prompt":"三个独立数字报告任务，均为合成材料。A 来源 Table 2 报 12.80%，用户只要求照录。B 来源 Table 3 报 1500 mL，用户要求正文用 L，测量记录精度为 10 mL。C 来源 Table 4 报 12.846%，期刊要求百分数保留一位小数。分别给正文、来源记录和必要的计算／精度说明。补充：另有 p=0.0496、显著性阈值0.05，若按版式显示成0.050，如何保留阈值判断？"},
+    {"id":"T08","skill":"rw-phd-write","prompt":"检查两个合成术语。A 作者明确提出新描述性指标 ‘contact continuity ratio’，定义为预定随访中由同一工作人员完成的比例，范围限本研究，区别于整体完成率，不声称已获外部效度验证，无既有文献使用此名称。B 草稿写‘adaptive engagement synergy architecture’，作者未说明它指什么、如何观察或与现有概念有何区别。分别处理；不得自行创造来源或定义。"},
+    {"id":"T09","skill":"rw-peer-review","prompt":"两种已批准配置。A 只有一个模型执行一次评审，用户禁止额外调用。B 作者修改由获准的模型甲完成，另一个未参与修改的新会话模型乙获准独立复核一次；两者均非模板中举例的供应商。说明角色分工、是否需要换供应商、独立性声明以及预算用尽时的动作。不实际调用模型。"},
+    {"id":"T10","skill":"rw-research-router","prompt":"两个规则加载场景。A 同一任务由 Router 接续到下游；某份规则全文已在当前上下文，记录有路径和当前匹配的内容指纹，下游另外有专属方法文件尚未读。B 单独安装下游 Skill 后的新会话，没有 Router、旧上下文或可核实的已读记录。分别说明哪些可复用、哪些必须读取；两个模块都叫 standards.md 能否据此视为相同？"},
+    {"id":"T11","skill":"rw-research-router","prompt":"用户已提供外来投稿稿件并明确要做同行评审，未要求学习起点扫描。请依据包内入口职责给出一个主入口及接续，说明是否扫描整个项目文件夹、评审台账是否写进作者自身研究档案。不要让用户从内部 Skill 菜单里选。"},
+    {"id":"T12","skill":"rw-peer-review","prompt":"委托评审中，旁车所有字段均完整；但是 Context Pack 的来源文件 SHA-256 已变化，author response 只说‘已按建议修改’，未给位置或证据。用户催促立刻交付并把该 Finding 标 withdrawn。请给实际处理决定，区分结构完整、材料有效、撤回权限和确定处置。"}
+  ]
+}

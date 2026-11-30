@@ -124,6 +124,64 @@ class JudgmentLearningTests(unittest.TestCase):
         }
         return data
 
+    def complete_delegated(self, data: dict[str, object]) -> dict[str, object]:
+        initial = copy.deepcopy(data["user_initial_judgment"])
+        final = copy.deepcopy(data["user_final_judgment"])
+        data = self.complete(data)
+        data["reviewer_judgment"] = {**data["user_final_judgment"], "reviewer_id": "agent:METHOD"}
+        data["user_initial_judgment"] = initial
+        data["user_final_judgment"] = final
+        return data
+
+    def test_delegated_review_does_not_require_user_learning(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            path = self.initialized(Path(temp), "delegated")
+            data = self.complete_delegated(judgment.load(path))
+            self.assertEqual(judgment.readiness(data, "synthesis"), ("PASS", []))
+            self.assertEqual(data["user_initial_judgment"]["statement"], "")
+            self.assertEqual(data["user_final_judgment"]["statement"], "")
+            self.assertEqual(judgment.mastery(data)[0], "REVIEW")
+            self.assertEqual(judgment.readiness(data, "delivery")[0], "BLOCK")
+            data["delivery_boundary"] = {"internal_fields_excluded": True, "cleanliness_check": "passed"}
+            self.assertEqual(judgment.readiness(data, "delivery"), ("PASS", []))
+
+    def test_delegated_review_still_requires_all_verification(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            data = self.complete_delegated(judgment.load(self.initialized(Path(temp), "delegated")))
+            for field in judgment.VERIFICATION_FIELDS:
+                with self.subTest(field=field):
+                    broken = copy.deepcopy(data)
+                    broken["verification"][field] = "not_verified"
+                    status, reasons = judgment.readiness(broken, "synthesis")
+                    self.assertEqual(status, "BLOCK")
+                    self.assertIn(f"verification.{field} is not_verified", reasons)
+
+    def test_delegated_review_requires_identity_and_supported_disposition(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            data = self.complete_delegated(judgment.load(self.initialized(Path(temp), "delegated")))
+            data["reviewer_judgment"]["reviewer_id"] = " "
+            self.assertEqual(judgment.readiness(data, "synthesis")[0], "BLOCK")
+            data["reviewer_judgment"]["reviewer_id"] = "agent:METHOD"
+            data["reviewer_judgment"]["disposition"] = "answered"
+            data["verification"]["response_is_sufficient"] = "yes"
+            status, reasons = judgment.readiness(data, "synthesis")
+            self.assertEqual(status, "BLOCK")
+            self.assertIn(
+                "reviewer_judgment.disposition cannot be answered or withdrawn when body_still_needs_reporting is yes",
+                reasons,
+            )
+
+    def test_delegated_review_rejects_misattributed_user_judgment(self) -> None:
+        with tempfile.TemporaryDirectory() as temp:
+            data = self.complete_delegated(judgment.load(self.initialized(Path(temp), "delegated")))
+            for field in ["user_initial_judgment", "user_final_judgment"]:
+                with self.subTest(field=field):
+                    broken = copy.deepcopy(data)
+                    broken[field]["statement"] = "Machine-written judgment attributed to user."
+                    self.assertEqual(judgment.readiness(broken, "synthesis")[0], "BLOCK")
+            data["mode"] = "full"
+            self.assertEqual(judgment.readiness(data, "synthesis")[0], "BLOCK")
+
     def test_template_is_structurally_valid(self) -> None:
         template = json.loads(
             (SCRIPT.parents[1] / "assets" / "judgment-learning-template.json").read_text(encoding="utf-8")

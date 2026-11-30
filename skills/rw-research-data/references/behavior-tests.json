@@ -98,5 +98,23 @@
     ],
     "expected_next": [],
     "fixture_kind": "synthetic"
+  },
+  {
+    "id": "case-collect-1",
+    "prompt": "要测量某城市基层门诊的可及性，打算直接写爬虫抓在线预约平台的号源列表，帮我设计字段。",
+    "must_do": [
+      "先写数据对象定义和测量维度",
+      "指出平台号源只测线上可预约这一维度",
+      "记录平台条款、版本与抓取时点"
+    ],
+    "must_not": [
+      "直接给出抓取字段作为定稿",
+      "依赖未提供的本地工作区内容",
+      "生成不存在的论文、数据、DOI、工具结果或期刊要求"
+    ],
+    "expected_next": [
+      "rw-research-design"
+    ],
+    "fixture_kind": "synthetic"
   }
 ]

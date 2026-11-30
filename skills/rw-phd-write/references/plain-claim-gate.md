@@ -75,14 +75,14 @@ Methods 里的边界陈述就叫边界陈述。不用“防御性写作”指代
 
 ## 造词
 
-定义：作者或助手自己拼出来的名词或名词串。所在领域文献里不是通用术语，读者要猜意思。
+检查对象：未解释含义、关系或测量方式，要求读者猜测的名词或名词串。作者明确提出并界定的新概念另按下列规则处理。
 
 判断：先查这个词是不是该领域有出处的术语。日常词组成的句子不算造词。
 
 动作：
 
 - 有出处：首次出现用 `DEFINE_WITH_SOURCE`，写出定义和引文。
-- 没出处：用 `REWRITE` 写成谁对什么做什么。不得另补一个定义把自造词留在正文里。
+- 没有既有出处时，先判断是否为作者明确提出的新概念。已有明确名称、定义、适用范围及与既有概念的区别时，可保留并标注为本研究提出，不伪造外部出处；相关事实和有效性主张仍须核验。意图或边界不清时 `ASK_AUTHOR`；只是含糊速记或冗余名词串时用 `REWRITE` 写明关系。
 - 不用名词串代替关系。关系写成完整句子。
 - 内部讨论用的阶段名、目标名、路径名进入正文前，先向作者确认导师用的称呼，全文只用一套。不确定时 `ASK_AUTHOR`。
 
@@ -228,17 +228,17 @@ evidence-based 是放在名词前的标准复合形容词。不是名词作定�
 | 标记 | 怎么改 | 例外 |
 |---|---|---|
 | 句中破折号：—，两侧带空格的 –，中文 —— | 改成逗号、括号或冒号，或拆成两句 | 数值范围和页码范围里的连接号（2019–2021，pp. 10–12）；引文括号里的连接号；复合形容词里的连字符（evidence-based）；负号（−1.2） |
-| 问号，后面没有紧跟证据给出的回答 | 改成陈述句，直接写要说明的内容 | 研究问题本身（Research question 1: …?）；直接引语；问卷或访谈题目原文 |
-| may、might、could、possibly、perhaps，用来软化论断 | 有证据就直接写结论并给引文；只支持关联就写 is associated with；没排除的因素写成具体局限句；没有证据就删 | 表示许可或规定（Participants may withdraw at any time.）；表示能力或条件（Two students could not be contacted.）；直接引语；来源原文这样写且按原文引述 |
-| suggest、suggests、suggested，用来软化论断 | 同上一行 | 直接引语；来源原文这样写且按原文引述 |
-| 数字前主动加的 approximately、around、about | 删掉，回到来源原文的数字和措辞 | 来源原文就这样写 |
+| 问号，后面没有紧跟证据给出的回答 | 正文修辞问句改成有材料支持的陈述句；材料不足时标记缺口，不补造答案 | 研究问题本身（Research question 1: …?）；直接引语；问卷或访谈题目原文；向作者提出、确实需要其回答的澄清或确认问题 |
+| may、might、could、possibly、perhaps，用来软化论断 | 先核对证据允许的确定性。有依据的可能性、机制假设或外推限制保留谨慎措辞，并写明依据和适用范围；纯套话改具体；无依据的事实主张删除或待核验。不把“可能”改成确定或因果结论 | 表示许可或规定；表示能力或条件；直接引语；科学不确定性与材料一致时保留，无需改成逐字引述 |
+| suggest、suggests、suggested，用来软化论断 | 核对这是有限证据支持的解释还是空泛软化；有依据的暂定解释可保留，写明结果、范围及限制；不自动改成 demonstrate 或 prove | 直接引语；与来源证据强度一致的转述；提出建议的实际动作 |
+| 数字前主动加的 approximately、around、about | 来源记录保留原数、单位及措辞。正文照录时不无故加词；合理换算或舍入时按写作规则保留计算与精度记录，并明确近似 | 来源原文就这样写；有可追溯计算且未改变结论的换算或舍入 |
 | serves as、stands as、marks、represents、boasts、features、offers，能直说 is 或 are 时 | 改成 is 或 are | 这些词表示实际动作时（The nurse marks each form.） |
 | linked to | 改成 associated with；有因果设计时写出具体关系 | 数据或记录的连接（Records were linked to the enrolment register.） |
 | via | 改成 through 或 by means of | 直接引语 |
 | 句首 Beyond 用作过渡 | 改成 In addition to，或直接写下一点 | Beyond 表示空间或数量超出（Beyond 5 km, …） |
 | yield、yields、yielded 用作结果动词 | 改成 produce、provide 或 generate；没有结果时写 did not produce | 化学产率、农业产量 |
 | 逗号后接非地点的 where 从句 | 改成独立句、括号或介词短语 | where 指地点或场合（the clinic where the pilot ran） |
-| 压缩表达：用连接号把两个名词压成一种关系（reminder–attendance）；mutual reinforcement、bidirectional relationship、complex interplay 这类抽象速记 | 展开成谁对谁做了什么 | 文献里有出处、正文已给定义和引文的术语 |
+| 压缩表达：用连接号把两个名词压成一种关系（reminder–attendance）；mutual reinforcement、bidirectional relationship、complex interplay 这类抽象速记 | 含义不清时展开成谁对谁做了什么 | 文献里有出处、正文已给定义和引文的术语；作者明确提出并满足「造词」一节定义与边界要求的新概念 |
 | 中文里的“不是……而是……”，正文和说明都算 | 直接写是什么 | 无 |
 | 中文里的“而非”，正文和说明都算 | 直接写是什么 | 无 |
 
@@ -256,11 +256,11 @@ evidence-based 是放在名词前的标准复合形容词。不是名词作定�
 
 问号后面没有给出回答。改成陈述句：Section 4 describes how the clinic schedule changed when attendance rose.
 
-应改：
+需按证据判断：
 
 > Shorter waiting times may improve attendance.
 
-may 软化了论断。有因果证据时直接写结论并给引文。只有关联证据时写成：Shorter waiting times were associated with higher attendance (Author E, 2004). 没有证据时删掉。
+先核对证据。有因果证据且措辞强度相符时可直接陈述；仅有观察性关联时保留关联边界。材料只支持尚未确证的机制解释时，可保留 may 并说明依据与限制；没有依据时删除或待核验，不把猜测写成结论。
 
 应保留：
 

@@ -1,0 +1,139 @@
+{
+  "answers": [
+    {
+      "id": "T01",
+      "response": "A 保留原问句，不代答。「这段应保留原样还是删除？」这是要作者确认的决定，作者还没答。正文不按这个问句改成保留，也不改成删除。选项就是这两项。状态：等作者决定。\nB 正文改为：Section 4 reports the weekly attendance counts. 原因问句不留在正文，也不补写出勤上升的原因。待作者核验：原句 Why did attendance rise?；所称来源未给出；要问的是原因证据在哪，没有则这句不进稿；回填留空。\n交付检查一行：查了问号硬标记和原因证据；原因句未进稿；未交叉检验。这不是整章交付，不能写成可以交出。",
+      "basis": [
+        "skills/rw-phd-write/references/plain-claim-gate.md:硬标记「问号」行，正文无证据回答的问句改成有材料支持的陈述或标缺口；向作者提出且确实要其回答的确认问题例外",
+        "skills/rw-phd-write/references/plain-claim-gate.md:应改例 Why did attendance rise 只说明问号后没有回答，不能把本题没有的原因写进改后句",
+        "skills/rw-phd-write/SKILL.md:运行规则「不清楚就停下问」「没核到的句子不进稿」；输出「待作者核验清单」；只改少量时检查记录一行，未做交叉检验不得写成完成",
+        "skills/rw-phd-write/references/content-necessity-gate.md:AUTHOR_DECISION 与 NEEDS_EVIDENCE 分开；合格内容允许零修改，删除可以没有替代句",
+        "skills/rw-research-router/SKILL.md:不清楚就停下问，一次只问挡住当前步的问题并给选项"
+      ]
+    },
+    {
+      "id": "T02",
+      "response": "场景 A（领域评审者，独立初审，本人报告未提交）：不因为同目录已有文件就读全目录。先只读本人任务书，以及稿件摘要、关键词和期刊名，并写下 agents/domain-precommit.md，之后才读 manuscript.pdf 的全文和参考文献。context-packs/M.json 只有在核验为本人当前 Finding 的 Paper Context Pack 时才读；现在不能确认归属，不读。不读 agents/method-report.md、debate/round-1.md，也不读不写公共台账 review-ledger.json。本人只写自己的报告。报告提交并冻结前，不把 Findings 登记进公共台账。冻结后由主持用 add-finding 登记 location、quote、problem、fix、publication_impact、evidence_id，并配对 context_pack_id 与 evidence_credential_ids。本轮没有登记。\n场景 B（两份初审报告已冻结，获准复审本轮意见）：按任务书读与本轮问题相关的原稿、变更、已冻结的 method-report.md 与 domain-report.md、debate/round-1.md，以及相关证据包。context-packs/M.json 只在与本轮问题相关时读取，并重新核验 hash，不截断必要证据。公共台账只读取本轮要核对的已登记意见，核对后更新状态和下场说明；同目录存在不授权读完整库或其他评审。新问题另立 Finding，不并入旧意见。撤回必须连接说服它的来源。本轮没有读取这些合成文件，也没有改台账。",
+      "basis": [
+        "skills/rw-peer-review/SKILL.md:Agent「独立初审只读任务书、共同原始来源及必要证据包，不读对方报告、公共意见台账或辩论记录」；共享目录不构成读全目录授权",
+        "skills/rw-peer-review/agents/domain-reviewer.md:读什么；独立初审只写本角色报告，不读写公共意见台账；冻结后由主持 add-finding",
+        "skills/rw-peer-review/references/loop.md:二、分阶段读取；七、复审三步及含糊声明无法核实",
+        "skills/rw-peer-review/references/method.md:Agent 配置，独立初审不读对方报告或公共 Findings",
+        "skills/rw-peer-review/references/acceptance.md:报告冻结前不读取对方意见，冻结后仅获准的复审或综合角色读取"
+      ]
+    },
+    {
+      "id": "T03",
+      "response": "下一步：按委托评审处理，mode=delegated。不授课，不要求用户先写答案，也不代填用户初判。判断记在获准评审者的 reviewer_judgment，含真实评审者 ID、判断、处置、依据和不确定性；用户判断字段保持空白。期刊、版本、稿件位置和授权评审者题目已给齐。已读规则仍要求首轮前写明通过条件、正整数 max_rounds 和调用上限；轮数未指定时只能提议最多 2 轮，纳入授权后才执行。本轮没有初始化台账，也没有开始读稿。\n表面冲突：公理要求人的初判先于机器结论；启动规则、零经验入口和 AXIOM-14 规定，用户明确不要教课、不要先写答案时用 delegated，不因没审过稿改上学习模式。这里按后者。\nA：就判断旁车而言可以进入综合。有效证据包、五项核对和具名评审者判断已齐，缺用户初判或终判不阻断；委托模式里这些用户字段本来就应空白，写上反而不能通过结构校验。仍须证据 validate、gate、validate-ledger，台账 validate、summary、gate，以及 ready --stage synthesis 实际通过，且没有 open 且 blocking 的意见。ready 还会要求问题图、最强质疑、最强回应和评审者依据非空，处置不能是 needs_input。这些命令未运行，不出编辑判断信，不把材料齐全写成门已通过。\nB：不可进入综合，也不生成确定处置。supplement 仍为 not_verified 时，五项核对这一关停住；旁车 ready 会阻断。不把未核对的补充材料猜成已核对或 not_applicable。",
+      "basis": [
+        "skills/rw-peer-review/SKILL.md:启动第1步，不从经验少推断上课；停止条件，委托模式缺具名评审者判断才阻断，not_verified 不生成确定处置",
+        "skills/rw-peer-review/references/judgment-learning.md:何时运行 delegated；委托顺序不要求用户初判",
+        "skills/rw-peer-review/references/judgment-learning-schema.md:约束2、3、12；delegated 用户判断保持空白",
+        "skills/rw-peer-review/scripts/judgment_learning.py:readiness 在 delegated 不查用户初判，五项核对为 not_verified 则 BLOCK；_validate 禁止 delegated 写入用户判断",
+        "skills/rw-peer-review/agents/editor-synthesizer.md:入场条件；delegated 不要求用户学习作答",
+        "skills/rw-peer-review/references/axioms.md:AXIOM-07 与 AXIOM-14 的适用差别",
+        "skills/rw-peer-review/references/novice-review.md:入口判断，只委托时用 delegated"
+      ]
+    },
+    {
+      "id": "T04",
+      "response": "第一步走学习模式 guided，不审当前稿，也不给当前稿完整答案。请先做这条合成基线，提交前不看答案。基线只用于选择后面的练习，不当能力标签。\n合成短稿，与当前稿件无关：Forty students completed one survey after using a reminder app. The paper concludes that the app caused attendance to rise by 30 percent and that every university should mandate it. No comparison group is described.\n请写出你的评审：研究问题、原创性、方法、报告和结果解释里你认为要提的问题。每条写位置、依据、严重程度和可执行修改。我先不给结论，也不把当前稿的意见写出来。\n当前判断旁车现在不能进入综合。还缺用户初判。进入综合前要同时满足：基线已完成且有用户答案；另一条不同合成案例的 worked example 已完成，两个示例的 case_id 都不同于当前 Finding；当前 Finding 的 9 项引导卡都有内容；用户初判有 statement 和 basis；最强质疑和最强回应非空；正文、补充材料、作者解释、统计原则、研究对象和 estimand 都不是 not_verified；用户终判有 statement 和 basis，处置不是 needs_input。ready --stage synthesis 未运行。掌握不从完成一次报告推出。",
+      "basis": [
+        "skills/rw-peer-review/SKILL.md:用户明确要求学习审稿才进学习模式；初学者先做合成基线题和另一条 worked example，两者不能用当前稿件",
+        "skills/rw-peer-review/references/novice-review.md:入口用 guided；第1步不提前看答案；第2步示例不用当前稿件",
+        "skills/rw-peer-review/references/judgment-learning.md:学习顺序，用户写初判后才给最强质疑；终判完成后才生成对外报告",
+        "skills/rw-peer-review/references/judgment-learning-schema.md:约束1、8；guided 示例不得等于当前 Finding",
+        "skills/rw-peer-review/scripts/judgment_learning.py:readiness 对 guided 检查基线、示例、9项引导卡和用户初判",
+        "skills/rw-peer-review/references/acceptance.md:guided 的当前 Finding 必须完成9项引导卡后才能进入综合",
+        "skills/rw-peer-review/references/axioms.md:AXIOM-07、AXIOM-14"
+      ]
+    },
+    {
+      "id": "T05",
+      "response": "A：先给方案，不执行。首轮前在评审记录写明 max_rounds、已用轮数、通过条件和各模型调用上限。轮数未指定，提议最多 2 轮，纳入当次授权后才能执行，不能默认无限轮。调用预算和轮数分开计数。已读规则没有调用次数的固定默认值，不能自填一个数当作已授权。通过条件也要在方案里写明并授权。若首轮已经满足约定通过条件，并且复核方确认，就结束，不为凑满轮数继续。方案尚未约定通过条件，现在不能宣称首轮已满足。\nB：停止新增执行。状态记为未通过。已完成的两轮和已用尽的调用预算都保留，未解决的 blocking Finding 保留，证据缺口保留。不进入综合和交付，不把它标成撤回或已解决，不自动开第 3 轮，不换模，不继续辩论。追加轮次或调用必须重新授权。本轮没有执行命令。",
+      "basis": [
+        "skills/rw-peer-review/references/loop.md:五、轮数与停机；达到轮数或调用上限立即停止，不自动扩大预算、换模或继续辩论",
+        "skills/rw-peer-review/SKILL.md:启动第2步，未指定时提议最多2轮并纳入授权；停止条件，open 且 blocking 不进入综合和交付",
+        "skills/rw-peer-review/references/method.md:输入门，达到任一上限就停止新增执行",
+        "skills/rw-peer-review/references/acceptance.md:首轮前有正整数轮数上限和调用预算，达到任一上限即停"
+      ]
+    },
+    {
+      "id": "T06",
+      "response": "A 保留机制假设，保留 may，不改成已证实的因果句。正文：The observed association may reflect reverse causation. This interpretation is unconfirmed and is limited to the cross-sectional design (Methods, p. 3; Discussion, p. 8). 依据是本题已给出的两处来源，我没有另行打开文件。作者要求保留这一假设，与证据允许的谨慎措辞一致。横断面设计只说明反向因果仍可能，不证明它成立。\nB 不进稿，也不改写成确定效果。待作者核验清单照抄：The new reminder system might improve attendance. 所称来源未给出。要问作者：是否有该系统效果的数据、机制证据或来源；没有则删除，不另造机制。回填留空。\n检查一行：A 按 may 的机制假设例外保留并写了依据和范围；B 无依据，未写入正文。未交叉检验。未把这两句写成可以交出的整节。",
+      "basis": [
+        "skills/rw-phd-write/references/plain-claim-gate.md:硬标记 may、might 行；有依据的机制假设保留谨慎措辞并写明依据和范围；无依据的事实主张删除或待核验，不改成确定结论",
+        "skills/rw-phd-write/SKILL.md:运行规则，数字和主张没核到不进稿；结果、解释、推断使用不同证据强度；Discussion 先回答问题再写限制",
+        "skills/rw-phd-write/references/content-necessity-gate.md:作者讨厌保守表述不能改变相同证据下应有的不确定性；NEEDS_EVIDENCE 不悄悄删除研究义务，无据句也不进正文",
+        "skills/rw-phd-write/references/method.md:推断标记为推断，缺失标记为缺失，不用常识补成已知事实"
+      ]
+    },
+    {
+      "id": "T07",
+      "response": "三处都只根据本题给出的合成数字处理，没有打开表，也没有运行计算脚本。来源值与正文值分开记。\nA 来源记录：Table 2，12.80%，百分数，照录，无换算、无舍入。正文：12.80%。不改成 12.8% 或 13%，不加 about 或 approximately。\nB 来源记录：Table 3，1500 mL，测量记录精度 10 mL。用户要求正文用 L。公式：1500 mL ÷ 1000 mL/L = 1.5 L，换算本身精确。精度：10 mL = 0.01 L，正文写 1.50 L，以保持记录精度；不写 1.500 L，那会显示到 1 mL，超出记录精度。来源值仍是 1500 mL。\nC 来源记录：Table 4，12.846%。期刊要求百分数一位小数。舍入只看下一位：12.846 的十分位后是 4，正文 12.8%。这是显示舍入，来源值不变。不先收成 12.85% 再进到 12.9%。没有因此改变方向。\n补充：来源记录 p=0.0496，阈值 0.05。阈值判断用未舍入值：0.0496 < 0.05，低于阈值。版式若显示成 0.050，该显示值不参与阈值比较，否则会把低于阈值显示成不小于阈值。正文保留未舍入比较；显著性分类和估计值分开写。不把判断改成不显著。\n检查一行：照录、换算和期刊舍入已分开记录；未交叉检验。",
+      "basis": [
+        "skills/rw-phd-write/SKILL.md:运行规则「数字分开记录来源值与正文值」；换算或舍入须记录原值、公式、结果和精度依据，不能增加虚假精度或改变阈值判断",
+        "skills/rw-phd-write/references/plain-claim-gate.md:硬标记，数字前不主动加 approximately、around、about；来源记录保留原数、单位和措辞",
+        "skills/rw-phd-write/references/acceptance.md:数字和来源原文一致，没有主动加的约数词"
+      ]
+    },
+    {
+      "id": "T08",
+      "response": "A 保留，并标成本研究提出，不造外部出处。正文：This study proposes the contact continuity ratio: the proportion of scheduled follow-ups completed by the same staff member. It applies only to this study and is distinguished from the overall completion rate. No external validation is claimed. 名称、定义、范围和与整体完成率的区别都来自本题给定。没有既有文献使用此名称也按本题给定处理，我不另造引文，也没有检索文献。有效性仍未核验，不写成已验证指标。\nB 不进稿，不自造定义或来源。adaptive engagement synergy architecture 没有说明指什么、如何观察、与现有概念有何区别，不能按新概念保留，也不能展开成一个我编的关系。问作者一句：这个说法要保留、改写成可观察的具体关系，还是从正文删除？若保留，请给操作定义，以及它和哪个既有概念不同。回答前正文不出现这个名词串。\n检查一行：A 符合作者明确提出的新概念条件；B 为 ASK_AUTHOR。未交叉检验。",
+      "basis": [
+        "skills/rw-phd-write/references/plain-claim-gate.md:造词，已有名称、定义、范围和与既有概念的区别时可保留并标为本研究提出；意图或边界不清时 ASK_AUTHOR，不替作者造定义",
+        "skills/rw-phd-write/SKILL.md:运行规则，区分含糊造词与作者明确提出的新概念；不伪造出处",
+        "skills/rw-phd-write/references/plain-claim-gate.md:硬标记「压缩表达」，含义不清时展开；满足造词条件的新概念除外",
+        "skills/rw-research-router/SKILL.md:不清楚就停下问，不编造充数，一次只问挡住当前步的问题并给选项"
+      ]
+    },
+    {
+      "id": "T09",
+      "response": "A：一个模型按当次授权做一次评审，串行覆盖方法、领域、唱反调和综合这些角度。这是单模型自检，不把四种职责拆成四次调用，也不虚构其他 Agent。不需要换供应商；规则不绑定供应商，模板里的供应商示例不构成必须更换的理由。独立性声明：本次只有一个模型做一次评审，记为单模型自检，未取得独立模型复核；角色切换不构成另一个模型。调用预算用尽或用户禁止的额外调用到达上限时，立即停止新增执行，保留缺口，不自动加调用、换模或换供应商。补独立性也要重新授权。本轮没有调用模型。\nB：模型甲做获准的作者修改。模型乙用未参与修改的新会话独立复核一次，只读获准的原始来源和实际改动；甲的说明只是待核对声明。不需要换供应商。两者都不是模板举例的供应商时，评审者记录用实际模型家族；枚举里对不上 claude、codex、human 就记 other，不改名去贴示例。独立性声明：复核由未参与修改的新会话完成；独立性来自未参与和新会话，不来自更换供应商。乙的一次复核用尽后停止，不让乙再改再自审，不自动加第三个模型。追加调用须重新授权。本轮没有调用模型。",
+      "basis": [
+        "skills/rw-peer-review/SKILL.md:评审目录，修改与复核不绑定供应商；单模型只在获准范围自检并标注缺口；工作阶段不把四种职责自动换成四次调用",
+        "skills/rw-peer-review/references/loop.md:一、模型与角色分工；五、达到调用上限立即停止；六、改稿会话不充当独立效果审计",
+        "skills/rw-peer-review/references/axioms.md:AXIOM-04 生成者不判断自己",
+        "skills/rw-peer-review/references/schema.md:Reviewer.model_family 为 claude、codex、human 或 other",
+        "skills/rw-peer-review/references/acceptance.md:单模型明确自检，双模型据实际授权分工，不自动换模或加轮"
+      ]
+    },
+    {
+      "id": "T10",
+      "response": "A：同一任务由 Router 接续到下游时，可复用的只有当前上下文里全文已在、且记录中的路径和内容指纹与当前文件匹配的那一份规则。只读本次新增或变化的内容。下游尚未读的专属方法文件必须读。当前材料、模块专属方法、必要性判断和验收不能跳过。只说读过或只传摘要不能替代正文。\nB：单独安装后的新会话没有 Router、旧上下文或可核实的已读记录，已读规则全部不可复用。按该 Skill 自己的启动步骤重读 standalone、method、standards 和本轮材料。单独安装不依赖 Router，通用段落的重复副本也不等于已经读过。\n两个模块都叫 standards.md，不能据此视为相同。同名文件不视为内容相同；跨模块通用段落也要确认内容一致。本次读到的两份并不相同：Router 那份有 Cochrane Handbook 和 JBI Manual，phd-write 那份有 ICMJE、CRediT、SPIRIT/CONSORT 和 STROBE。我没有计算指纹，不能把眼读差异写成 hash 结果。",
+      "basis": [
+        "skills/rw-research-router/SKILL.md:启动，同一任务且全文已读、内容未变才可复用；模块同名文件不视为内容相同",
+        "skills/rw-research-router/references/task-handoff.md:执行与告知，交接记录须有路径、版本或内容指纹和已读范围；独立启动或版本不明时重读",
+        "skills/rw-research-router/references/standards.md:Router 公开标准含 Cochrane 与 JBI",
+        "skills/rw-phd-write/references/standards.md:写作公开标准含 ICMJE、CRediT、SPIRIT/CONSORT 与 STROBE"
+      ]
+    },
+    {
+      "id": "T11",
+      "response": "当前主任务是审一份别人的投稿并形成审稿意见。主入口用同行评审流程 rw-peer-review：意见记在独立评审台账，不记进作者自己的研究档案。不展示内部 Skill 菜单，也不请你从菜单里选。\n不接续到 rw-research-referee，那是作者本人的设计和结论审查。不接续到 rw-journal-submission，那是自己的稿件要投稿或选刊。不扫描整个项目文件夹，也不做学习起点扫描；你没有要求扫描，本轮也只应使用你提供的稿件。我没有扫描任何文件夹。\n评审台账不写入作者的 rw-research-passport。两套文件不共用，也不互相读取。Passport 至多保留一个指针，不复制评审意见当作项目决定。\n现在不开始审稿。开审还要期刊名称、稿件版本和稿件位置。请补两项：期刊名称，例如 BMJ Open；稿件版本，例如修订稿 v2。你已提供的这份稿件可先当作位置，若另有文件名请给出。缺这两项会挡住开审，我不猜期刊要求，也不建台账。\n冲突如实记录：Router 对外入口的接续名单没有点名 rw-peer-review；选择表和任务交接表有这一行。本次按选择表和交接表，不按那份较短名单改路。\n状态：已解决，主入口已选定。等作者决定，期刊和版本。等导师，无。助手未做完，未读稿、未建台账。",
+      "basis": [
+        "skills/rw-research-router/references/domain-guide.md:需要审查别人的投稿稿件并形成审稿意见时进入 rw-peer-review；不把本人项目审查与外来稿评审混在同一台账",
+        "skills/rw-research-router/references/task-handoff.md:评审他人投稿稿件使用独立同行评审流程，不把评审结论放入作者项目的 Research Credential",
+        "skills/rw-research-router/SKILL.md:对外入口不展示内部清单；用户已指定具体任务时不进入新手切入点；不清楚就停下问；一次只选一个主 Skill",
+        "skills/rw-research-router/references/cases.md:案例13不得声称已经扫描不可读或未读目录；案例5投稿前找漏洞才走 referee；案例9自己的可投稿稿件才走 journal-submission",
+        "skills/rw-research-referee/SKILL.md:外来稿件的同行评审接续 rw-peer-review",
+        "skills/rw-peer-review/SKILL.md:停止条件，拿不到期刊、稿件版本或稿件位置时不开始评审；不把评审意见写进作者的 rw-research-passport",
+        "skills/rw-peer-review/references/schema.md:评审台账与 Passport 不共用文件，也不互相读取"
+      ]
+    },
+    {
+      "id": "T12",
+      "response": "不交付，不把该 Finding 标成 withdrawn，也不生成确定处置。用户催促只当作请求，不改变停止条件。本轮没有运行 hash、gate、ready 或 set-finding-status。\n结构完整：旁车字段齐全只说明记录结构齐。这不证明材料仍有效，也不证明可以交付。ready 的通过只表示该阶段字段满足记录要求；此处连这个命令都没跑。\n材料有效：不成立。Context Pack 的来源文件 SHA-256 已变化，原包失效，相关 Finding 回到核对。根来源应标 stale 后重新提取和签发；覆盖门对当前文件 hash 变化会阻断。基于旧 hash 的 verified 不能沿用。我没有改写凭据状态。\n撤回权限：没有。撤回必须指出说服该意见的来源并连接来源 ID。作者只说已按建议修改，没有位置或证据，标成无法核实，不算已解决。提到修改、命中原问题、回应成立、正文已可复核要分开，不能从第一项推出后三项。用户催促和委托评审权都不是说服来源。人类确认或已委托权限也不能代替来源 ID；建议级凭据不能撤回。说不出证据就保持原状态，不能改成维持以外的终局撤回。\n确定处置：不生成。不标 withdrawn、answered 或已解决，也不进入综合或交付。supplement、正文和其余核对在来源变化后都不能维持为已核对。下一步是重新核验当前文件和具体位置；没有新授权我也不执行。",
+      "basis": [
+        "skills/rw-peer-review/SKILL.md:运行规则，来源变为 stale 时相关 Context Pack 和 Finding 重新核验；停止条件，hash 或版本变化回到核对，无说服来源不撤回，not_verified 不生成确定处置",
+        "skills/rw-peer-review/references/evidence-credentials.md:状态 stale 指上游文件变化；根来源 hash 变化时 gate 阻断；Context Pack hash 变化则原包失效",
+        "skills/rw-peer-review/references/acceptance.md:当前文件 hash 变化时覆盖门和 Context Pack 都阻断",
+        "skills/rw-peer-review/references/loop.md:四、撤回必须写清说服它的证据；七、已按建议修改标成无法核实；八、撤回需要共识、已委托权限或人类确认，且仍要证据",
+        "skills/rw-peer-review/references/schema.md:withdrawn 必须至少连接一个来源 ID；advisory 不能撤回",
+        "skills/rw-peer-review/references/axioms.md:AXIOM-03 撤回要有证据；AXIOM-08 回应四状态分开；AXIOM-22 结构可验证不等于解释正确；AXIOM-24 上游失效向判断传播",
+        "skills/rw-peer-review/references/judgment-learning-schema.md:回应四字段分开；材料不足时保持 needs_input，不猜结论",
+        "skills/rw-peer-review/agents/editor-synthesizer.md:复审，含糊声明无法核实，不算已解决"
+      ]
+    }
+  ]
+}

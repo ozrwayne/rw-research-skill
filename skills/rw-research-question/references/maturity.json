@@ -9,9 +9,9 @@
     "internet access",
     "other RW skills"
   ],
-  "atom_count": 25,
+  "atom_count": 28,
   "axiom_count": 8,
-  "behavior_test_count": 6,
+  "behavior_test_count": 8,
   "public_source_count": 3,
   "grounding_status": "public-source-grounded"
 }

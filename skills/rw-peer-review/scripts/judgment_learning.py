@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Any
 
 SCHEMA_VERSION = "rw-peer-review-judgment-learning/v1"
-MODES = {"guided", "full", "abbreviated", "off"}
+MODES = {"guided", "full", "abbreviated", "delegated", "off"}
 CONFIDENCE = {"high", "medium", "low", "unknown"}
 CHALLENGE_TARGETS = {"data", "measurement", "analysis", "estimand", "reporting", "interpretation"}
 VERIFICATION_STATES = {"verified", "not_verified", "not_applicable"}
@@ -243,18 +243,25 @@ def _validate(data: dict[str, Any]) -> list[str]:
     elif not isinstance(data["concepts_used"], list) or not all(isinstance(item, str) for item in data["concepts_used"]):
         errors.append("concepts_used must be an array of strings")
 
-    final = require_object(data, "user_final_judgment", errors)
+    final_field = "reviewer_judgment" if data.get("mode") == "delegated" else "user_final_judgment"
+    final = require_object(data, final_field, errors)
     if "statement" not in final or not isinstance(final.get("statement"), str):
-        errors.append("user_final_judgment.statement must be a string")
+        errors.append(f"{final_field}.statement must be a string")
     if final.get("disposition") not in DISPOSITIONS:
-        errors.append("user_final_judgment.disposition is invalid")
+        errors.append(f"{final_field}.disposition is invalid")
     if final.get("confidence") not in CONFIDENCE:
-        errors.append("user_final_judgment.confidence is invalid")
+        errors.append(f"{final_field}.confidence is invalid")
     for field in ["basis", "remaining_uncertainties", "changed_by_evidence"]:
         if field not in final or not isinstance(final.get(field), list) or not all(
             isinstance(item, str) for item in final.get(field, [])
         ):
-            errors.append(f"user_final_judgment.{field} must be an array of strings")
+            errors.append(f"{final_field}.{field} must be an array of strings")
+    if data.get("mode") == "delegated":
+        if not isinstance(final.get("reviewer_id"), str):
+            errors.append("reviewer_judgment.reviewer_id must be a string")
+        user_final = require_object(data, "user_final_judgment", errors)
+        if initial.get("statement") or initial.get("basis") or user_final.get("statement") or user_final.get("basis"):
+            errors.append("delegated mode cannot contain user judgments; keep learning records separate")
 
     transfer = require_object(data, "transfer_check", errors)
     for field in ["case_id", "user_answer", "feedback"]:
@@ -275,7 +282,7 @@ def _validate(data: dict[str, Any]) -> list[str]:
         and final.get("disposition") in {"answered", "withdrawn"}
     ):
         errors.append(
-            "user_final_judgment.disposition cannot be answered or withdrawn when body_still_needs_reporting is yes"
+            f"{final_field}.disposition cannot be answered or withdrawn when body_still_needs_reporting is yes"
         )
     return errors
 
@@ -295,7 +302,9 @@ def readiness(data: dict[str, Any], stage: str) -> tuple[str, list[str]]:
     challenge = data["strongest_challenge"]
     response = data["strongest_response"]
     verification = data["verification"]
-    final = data["user_final_judgment"]
+    delegated = data["mode"] == "delegated"
+    final_field = "reviewer_judgment" if delegated else "user_final_judgment"
+    final = data[final_field]
 
     if data["mode"] == "guided":
         novice = data["novice_support"]
@@ -318,10 +327,14 @@ def readiness(data: dict[str, Any], stage: str) -> tuple[str, list[str]]:
         reasons.append("machine_issue_map.claim is empty")
     if not issue["evidence_locations"]:
         reasons.append("machine_issue_map.evidence_locations is empty")
-    if not is_non_empty_string(initial["statement"]):
-        reasons.append("user_initial_judgment.statement is empty")
-    if not initial["basis"]:
-        reasons.append("user_initial_judgment.basis is empty")
+    if delegated:
+        if not is_non_empty_string(final["reviewer_id"]):
+            reasons.append("reviewer_judgment.reviewer_id is empty")
+    else:
+        if not is_non_empty_string(initial["statement"]):
+            reasons.append("user_initial_judgment.statement is empty")
+        if not initial["basis"]:
+            reasons.append("user_initial_judgment.basis is empty")
     if not is_non_empty_string(challenge["statement"]):
         reasons.append("strongest_challenge.statement is empty")
     if not is_non_empty_string(response["statement"]):
@@ -330,11 +343,11 @@ def readiness(data: dict[str, Any], stage: str) -> tuple[str, list[str]]:
         if verification[field] == "not_verified":
             reasons.append(f"verification.{field} is not_verified")
     if not is_non_empty_string(final["statement"]):
-        reasons.append("user_final_judgment.statement is empty")
+        reasons.append(f"{final_field}.statement is empty")
     if not final["basis"]:
-        reasons.append("user_final_judgment.basis is empty")
+        reasons.append(f"{final_field}.basis is empty")
     if final["disposition"] == "needs_input":
-        reasons.append("user_final_judgment.disposition is needs_input")
+        reasons.append(f"{final_field}.disposition is needs_input")
 
     if stage == "delivery":
         boundary = data["delivery_boundary"]
@@ -345,7 +358,7 @@ def readiness(data: dict[str, Any], stage: str) -> tuple[str, list[str]]:
 
     if reasons:
         return "BLOCK", reasons
-    if data["transfer_check"]["status"] == "needs_practice":
+    if not delegated and data["transfer_check"]["status"] == "needs_practice":
         return "REVIEW", ["transfer_check.status is needs_practice"]
     return "PASS", []
 
@@ -356,6 +369,8 @@ def mastery(data: dict[str, Any]) -> tuple[str, list[str]]:
         return "BLOCK", errors
     if data["mode"] == "off":
         return "REVIEW", ["mode is off; mastery was not assessed"]
+    if data["mode"] == "delegated":
+        return "REVIEW", ["delegated review does not assess user mastery"]
     novice = data["novice_support"]
     reasons: list[str] = []
     standard = novice["assessment_standard"]
@@ -393,6 +408,8 @@ def command_init(args: argparse.Namespace) -> int:
     data["review_id"] = args.review_id
     data["finding_id"] = args.finding_id
     data["mode"] = args.mode
+    if args.mode == "delegated":
+        data["reviewer_judgment"] = {**data["user_final_judgment"], "reviewer_id": ""}
     data["updated_at"] = now()
     atomic_write(path, data)
     print(f"PASS: created {path}")
@@ -436,7 +453,7 @@ def command_summary(args: argparse.Namespace) -> int:
         "mastery_decision": data.get("novice_support", {}).get("mastery_decision"),
         "initial_recorded": bool(data.get("user_initial_judgment", {}).get("statement")),
         "verification": data.get("verification"),
-        "final_disposition": data.get("user_final_judgment", {}).get("disposition"),
+        "final_disposition": data.get("reviewer_judgment" if data["mode"] == "delegated" else "user_final_judgment", {}).get("disposition"),
         "transfer_status": data.get("transfer_check", {}).get("status"),
         "cleanliness_check": data.get("delivery_boundary", {}).get("cleanliness_check"),
         "validation_errors": errors,

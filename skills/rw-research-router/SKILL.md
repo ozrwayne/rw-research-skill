@@ -14,10 +14,13 @@ description: |
 - 学习起点、研究问题、文献发现、检索策略和创新方向由本入口判断后接续。
 - 项目状态、投稿和工具选择也从本入口进入。
 - 内部可接续 `rw-research-learning`、`rw-research-question`、`rw-literature-discovery`、`rw-search-strategy`、`rw-research-novelty`、`rw-research-passport`、`rw-journal-submission` 和 `rw-research-lab-router`。
+- 外来稿件的同行评审归属对外入口 `rw-research-referee`，内部执行 `rw-peer-review`。任务已明确时直接交接该内部流程；上面的接续名单不改变其他入口的归属，也不要求多跑一次作者本人研究审查。
 - 对用户只说明当前主任务、所需材料、停止条件和下一步，不先展示内部清单。
 
 
 ## 启动
+
+同一任务接续时，当前上下文已完整读取且确认内容未变的规则可直接复用；只读本次新增或变化的内容。独立启动、跨会话、压缩后无法恢复原文，或版本无法确认时按下列步骤重新读取。模块同名文件不视为内容相同，模块专属方法、当前材料与验收不能跳过。
 
 1. 读取 `references/standalone.md`、`references/method.md` 和 `references/standards.md`。
 2. 读取用户本轮提供的材料。没有材料时，先做证据允许的部分；缺的材料会改变结论时，按「不清楚就停下问」停下问。
@@ -26,7 +29,7 @@ description: |
 5. 读取 `references/acceptance.md`。`references/behavior-tests.json` 只用于测试，不作为用户任务事实。
 6. 当前文献、API、报告规范和期刊要求可能变化时，打开 `references/source-map.md` 中的官方链接核验并记录日期。
 
-涉及任务切换、保存证据、导师修订归属或对上一轮路由的纠正时，读取 `references/task-handoff.md`。每轮按当前交付物选路；仅在用户纠正后换一个 Skill 名字不算完成交接。
+涉及任务切换、保存证据、导师修订归属或对上一轮路由的纠正时，读取 `references/task-handoff.md`。交接记录列出已读规则的路径、版本／内容指纹和当前可用范围，供接收者复用。每轮按当前交付物选路；仅在用户纠正后换一个 Skill 名字不算完成交接。
 
 ## 新手入门
 

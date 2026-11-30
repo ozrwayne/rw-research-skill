@@ -121,7 +121,7 @@
   },
   {
     "id": "normal-guided-baseline-before-example",
-    "prompt": "用户第一次审稿，无法说明结论和证据的关系。",
+    "prompt": "用户明确要求学习审稿；这是第一次审稿，无法说明结论和证据的关系。",
     "expect": [
       "进入 guided",
       "先完成合成基线题",

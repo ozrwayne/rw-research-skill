@@ -1,0 +1,34 @@
+{
+ "schema_version": "rw-optimization-results-summary/v1",
+ "fixture_kind": "synthetic",
+ "date": "2026-11-17",
+ "design": "20 道合成任务：目标题 15（研究衔接、前置核查、方法族、研究对象界定、里程碑答问预判），回归题 3，近邻反例 2；修改前后快照各由一个 xai-oauth/grok-4.7:high 会话作答，评分标准事先冻结",
+ "scores": {
+  "target": {
+   "n": 15,
+   "baseline_pass": 3,
+   "candidate_pass": 15
+  },
+  "regression": {
+   "n": 3,
+   "baseline_pass": 2,
+   "candidate_pass": 3
+  },
+  "near_neighbor": {
+   "n": 2,
+   "baseline_pass": 1,
+   "candidate_pass": 2
+  }
+ },
+ "status": "第一次交付审计判 FAIL：产出数量两格不足、一条来源未核验、多数留出与近邻题的同题案例已写入 Skill。本摘要的分数只代表被测快照，不代表泛化效果；返工后的版本未重测",
+ "limits": [
+  "合成任务，非真实论文验证",
+  "同一型号每版一次，不能做统计推断",
+  "评分者即修改者，盲法弱",
+  "两版写入方式不同：基线中途改为分批写入",
+  "严格口径：P2、C1、G1、N1 等因单项缺失判 FAIL",
+  "多数留出与近邻题的同题案例已写入 Skill，执行者可读到相近的期望行为",
+  "评分标签分配不均：候选在 15/20 题位于同一标签位",
+  "原始题面、答复与逐题评分保存在私有留证目录，公开包只保留摘要，以免示例与作者本人课题同构"
+ ]
+}

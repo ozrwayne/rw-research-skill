@@ -1,7 +1,7 @@
 ---
 name: rw-research-referee
 description: |
-  在执行或投稿前检查研究结论所需证据、偏倚、替代解释和报告边界。 Use when the user asks for “审我的研究设计”、“当严格审稿人”、“攻击这个结论”, or requests the rw-research-referee workflow. Runs without a private local workspace or preset research-lab; use user-provided material and bundled public-source methods.
+  在执行或投稿前检查研究结论所需证据、偏倚、替代解释和报告边界。 Use when the user asks for “审我的研究设计”、“当严格审稿人”、“攻击这个结论”、“预测开题或确认评审会问什么”, or requests the rw-research-referee workflow. Runs without a private local workspace or preset research-lab; use user-provided material and bundled public-source methods.
 ---
 
 # RW Research Referee
@@ -15,6 +15,7 @@ description: |
 - 综述方法接续 `rw-review-methods`。
 - 研究方案接续 `rw-research-design`，数据和材料接续 `rw-research-data`。
 - 统计报告接续 `rw-statistics-audit`，结论审查由本入口完成。
+- 外来稿件的同行评审接续 `rw-peer-review`；作者本人研究设计和结论的审查继续按本入口原流程处理，评审台账与作者项目档案分开。
 - 对用户只呈现当前审查对象和结论影响，不要求用户选择内部模块。
 
 ## 启动
@@ -25,6 +26,7 @@ description: |
 4. 需要选择方法或工具时读取 `references/domain-guide.md`，并使用 `assets/worksheet.md` 组织交付。
 5. 读取 `references/acceptance.md`。`references/behavior-tests.json` 只用于测试，不作为用户任务事实。
 6. 当前文献、API、报告规范和期刊要求可能变化时，打开 `references/source-map.md` 中的官方链接核验并记录日期。
+7. 用户为自己的里程碑评审（开题、确认评审、中期考核、答辩）准备时，读取 `references/milestone-review.md`；外来稿件评审不进入该模式。
 
 ## 工作阶段
 
@@ -49,6 +51,8 @@ description: |
 - 外部有效性问题不能只靠扩大措辞解决。
 - 无法修复的设计限制要降低结论强度。
 - 每条批评必须说明它会怎样改变结论或决策。
+- 方案写了“将选定”“将制定”的地方，要检查生成、筛选和无可行或冲突时的规则是否写明。
+- 方法学引文要对应到正文实际描述的步骤；对应不上的标为补挂。
 
 ## 输出
 

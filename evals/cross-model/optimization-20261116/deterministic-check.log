@@ -1,0 +1,876 @@
+Collected 356 deterministic tests
+test_all_manifest_skills_have_the_same_optional_branch (test_adhd_friendly_output.AdhdFriendlyOutputTests.test_all_manifest_skills_have_the_same_optional_branch) ... ok
+test_branch_contains_focus_and_bold_contract (test_adhd_friendly_output.AdhdFriendlyOutputTests.test_branch_contains_focus_and_bold_contract) ... ok
+test_branch_is_not_advertised_in_readme_or_skill_metadata (test_adhd_friendly_output.AdhdFriendlyOutputTests.test_branch_is_not_advertised_in_readme_or_skill_metadata) ... ok
+test_branch_requires_explicit_output_request (test_adhd_friendly_output.AdhdFriendlyOutputTests.test_branch_requires_explicit_output_request) ... ok
+test_representative_behavior_contracts_cover_opt_in_and_non_trigger (test_adhd_friendly_output.AdhdFriendlyOutputTests.test_representative_behavior_contracts_cover_opt_in_and_non_trigger) ... ok
+test_current_manifest_has_one_source_of_ci_checks (test_ci_manifest.CIManifestTests.test_current_manifest_has_one_source_of_ci_checks) ... ok
+test_duplicate_check_id_is_rejected (test_ci_manifest.CIManifestTests.test_duplicate_check_id_is_rejected) ... ok
+test_python_placeholder_uses_current_interpreter (test_ci_manifest.CIManifestTests.test_python_placeholder_uses_current_interpreter) ... ok
+test_unknown_selection_is_rejected (test_ci_manifest.CIManifestTests.test_unknown_selection_is_rejected) ... ok
+test_verdict_gate_and_document_hash_drift (test_claim_audit.ClaimAuditCliTests.test_verdict_gate_and_document_hash_drift) ... ok
+test_default_fixtures_are_held_out_and_valid (test_cross_model_eval.CrossModelEvalTests.test_default_fixtures_are_held_out_and_valid) ... ok
+test_deterministic_scoring (test_cross_model_eval.CrossModelEvalTests.test_deterministic_scoring) ... ok
+test_json_extraction_from_fence (test_cross_model_eval.CrossModelEvalTests.test_json_extraction_from_fence) ... ok
+test_skill_context_excludes_published_tests (test_cross_model_eval.CrossModelEvalTests.test_skill_context_excludes_published_tests) ... ok
+test_collocation_category_is_accepted_and_grouped (test_cross_model_review.CrossModelReviewTests.test_collocation_category_is_accepted_and_grouped) ... ok
+test_default_matrix_matches_personal_local_models (test_cross_model_review.CrossModelReviewTests.test_default_matrix_matches_personal_local_models) ... ok
+test_docx_reader_uses_standard_library (test_cross_model_review.CrossModelReviewTests.test_docx_reader_uses_standard_library) ... ok
+test_invalid_writing_category_is_rejected (test_cross_model_review.CrossModelReviewTests.test_invalid_writing_category_is_rejected) ... ok
+test_plain_claim_gate_is_included_only_when_present (test_cross_model_review.CrossModelReviewTests.test_plain_claim_gate_is_included_only_when_present) ... ok
+test_provider_balancing_does_not_treat_three_codex_votes_as_cross_provider (test_cross_model_review.CrossModelReviewTests.test_provider_balancing_does_not_treat_three_codex_votes_as_cross_provider) ... ok
+test_quote_containment_can_join_two_anchored_findings (test_cross_model_review.CrossModelReviewTests.test_quote_containment_can_join_two_anchored_findings) ... ok
+test_same_quote_does_not_merge_different_problems (test_cross_model_review.CrossModelReviewTests.test_same_quote_does_not_merge_different_problems) ... ok
+test_summary_groups_findings_by_writing_category (test_cross_model_review.CrossModelReviewTests.test_summary_groups_findings_by_writing_category) ... ok
+test_current_registry_is_valid (test_degradation_registry.DegradationRegistryTests.test_current_registry_is_valid) ... ok
+test_missing_test_reference_is_rejected (test_degradation_registry.DegradationRegistryTests.test_missing_test_reference_is_rejected) ... ok
+test_unknown_owner_is_rejected (test_degradation_registry.DegradationRegistryTests.test_unknown_owner_is_rejected) ... ok
+test_missing_entry_scenarios_is_rejected (test_entry_degradation_scenarios.EntryDegradationScenarioTests.test_missing_entry_scenarios_is_rejected) ... ok
+test_paper_extractor_degradation_scenarios (test_entry_degradation_scenarios.EntryDegradationScenarioTests.test_paper_extractor_degradation_scenarios) ... ok
+test_phd_write_degradation_scenarios (test_entry_degradation_scenarios.EntryDegradationScenarioTests.test_phd_write_degradation_scenarios) ... ok
+test_research_referee_degradation_scenarios (test_entry_degradation_scenarios.EntryDegradationScenarioTests.test_research_referee_degradation_scenarios) ... ok
+test_research_router_degradation_scenarios (test_entry_degradation_scenarios.EntryDegradationScenarioTests.test_research_router_degradation_scenarios) ... ok
+test_scenarios_match_registry_and_behavior_contracts (test_entry_degradation_scenarios.EntryDegradationScenarioTests.test_scenarios_match_registry_and_behavior_contracts) ... ok
+test_status_drift_is_rejected (test_entry_degradation_scenarios.EntryDegradationScenarioTests.test_status_drift_is_rejected) ... ok
+test_current_entry_map_is_complete (test_entry_points.EntryPointTests.test_current_entry_map_is_complete) ... ok
+test_duplicate_route_is_rejected (test_entry_points.EntryPointTests.test_duplicate_route_is_rejected) ... ok
+test_unowned_skill_is_rejected (test_entry_points.EntryPointTests.test_unowned_skill_is_rejected) ... ok
+test_complete_matrix_can_pass (test_package_integrity.CrossModelIntegrityTests.test_complete_matrix_can_pass) ... ok
+test_empty_checks_do_not_pass (test_package_integrity.CrossModelIntegrityTests.test_empty_checks_do_not_pass) ... ok
+test_incomplete_or_duplicate_matrix_never_verified (test_package_integrity.CrossModelIntegrityTests.test_incomplete_or_duplicate_matrix_never_verified) ... ok
+test_run_path_escape_rejected_before_any_provider_access (test_package_integrity.CrossModelIntegrityTests.test_run_path_escape_rejected_before_any_provider_access) ... {"failures": ["unsafe run id: '../escape'"]}
+ok
+test_schema_missing_type_extra_fields_rejected (test_package_integrity.CrossModelIntegrityTests.test_schema_missing_type_extra_fields_rejected) ... ok
+test_archive_output_parent_symlink_rejected (test_package_integrity.PackageSafetyTests.test_archive_output_parent_symlink_rejected) ... ok
+test_archive_rejects_symlink_and_path_traversal (test_package_integrity.PackageSafetyTests.test_archive_rejects_symlink_and_path_traversal) ... ok
+test_archive_write_failure_keeps_previous_archive (test_package_integrity.PackageSafetyTests.test_archive_write_failure_keeps_previous_archive) ... ok
+test_compact_package_remaps_runnable_paths_and_reference_anchors (test_package_integrity.PackageSafetyTests.test_compact_package_remaps_runnable_paths_and_reference_anchors) ... ok
+test_metadata_rejects_unsafe_package_name_and_version (test_package_integrity.PackageSafetyTests.test_metadata_rejects_unsafe_package_name_and_version) ... ok
+test_one_line_case_notice_fails_without_crash_or_relabel (test_package_integrity.PackageSafetyTests.test_one_line_case_notice_fails_without_crash_or_relabel) ... ok
+test_privacy_decodes_all_json_values_and_keys (test_package_integrity.PackageSafetyTests.test_privacy_decodes_all_json_values_and_keys) ... ok
+test_privacy_linux_windows_volume_and_encoded_paths (test_package_integrity.PackageSafetyTests.test_privacy_linux_windows_volume_and_encoded_paths) ... ok
+test_privacy_no_suffix_bypass_and_binary_is_not_silent (test_package_integrity.PackageSafetyTests.test_privacy_no_suffix_bypass_and_binary_is_not_silent) ... ok
+test_publish_rollback_on_second_rename_failure (test_package_integrity.PackageSafetyTests.test_publish_rollback_on_second_rename_failure) ... ok
+test_repository_subcheck_cannot_hide_failure (test_package_integrity.PackageSafetyTests.test_repository_subcheck_cannot_hide_failure) ... ok
+test_reviewed_synthetic_fixture_remains_valid (test_package_integrity.PackageSafetyTests.test_reviewed_synthetic_fixture_remains_valid) ... ok
+test_sanitizer_never_relabels_unreviewed_fixture (test_package_integrity.PackageSafetyTests.test_sanitizer_never_relabels_unreviewed_fixture) ... ok
+test_sync_default_preserves_extra_and_only_preserves_other_skill (test_package_integrity.PackageSafetyTests.test_sync_default_preserves_extra_and_only_preserves_other_skill) ... ok
+test_sync_dry_run_validates_without_modification (test_package_integrity.PackageSafetyTests.test_sync_dry_run_validates_without_modification) ... ok
+test_sync_missing_source_preserves_all_existing_data (test_package_integrity.PackageSafetyTests.test_sync_missing_source_preserves_all_existing_data) ... ok
+test_sync_rejects_path_traversal_and_symlinks (test_package_integrity.PackageSafetyTests.test_sync_rejects_path_traversal_and_symlinks) ... ok
+test_sync_sanitization_failure_preserves_existing_data (test_package_integrity.PackageSafetyTests.test_sync_sanitization_failure_preserves_existing_data) ... ok
+test_unsafe_names_rejected (test_package_integrity.PackageSafetyTests.test_unsafe_names_rejected) ... ok
+test_balanced_doi_parentheses_preserved (packaged_d5d279bfa0465947.CitationAuditRegression.test_balanced_doi_parentheses_preserved) ... ok
+test_cli_does_not_overwrite_input (packaged_d5d279bfa0465947.CitationAuditRegression.test_cli_does_not_overwrite_input) ... ok
+test_reference_section_whitespace_not_pass (packaged_d5d279bfa0465947.CitationAuditRegression.test_reference_section_whitespace_not_pass) ... ok
+test_same_surname_single_author_disambiguation (packaged_d5d279bfa0465947.CitationAuditRegression.test_same_surname_single_author_disambiguation) ... ok
+test_syntactic_match_is_not_final_verified_pass (packaged_d5d279bfa0465947.CitationAuditRegression.test_syntactic_match_is_not_final_verified_pass) ... ok
+test_two_author_citation_maps_to_first_author (packaged_d5d279bfa0465947.CitationAuditRegression.test_two_author_citation_maps_to_first_author) ... ok
+test_changed_source_blocks (packaged_d0c83db717367197.ClaimAuditRegression.test_changed_source_blocks) ... ok
+test_empty_claim_text_rejected (packaged_d0c83db717367197.ClaimAuditRegression.test_empty_claim_text_rejected) ... ok
+test_legacy_unhashed_verified_is_review (packaged_d0c83db717367197.ClaimAuditRegression.test_legacy_unhashed_verified_is_review) ... ok
+test_nan_and_duplicate_json_rejected (packaged_d0c83db717367197.ClaimAuditRegression.test_nan_and_duplicate_json_rejected) ... ok
+test_not_applicable_requires_explanation (packaged_d0c83db717367197.ClaimAuditRegression.test_not_applicable_requires_explanation) ... ok
+test_unhashable_enum_rejected (packaged_d0c83db717367197.ClaimAuditRegression.test_unhashable_enum_rejected) ... ok
+test_valid_snapshot_passes (packaged_d0c83db717367197.ClaimAuditRegression.test_valid_snapshot_passes) ... ok
+test_complete_portal_step_cannot_keep_errors_or_duplicate_names (packaged_d3e78a214ad0ed1d.SubmissionAuditTests.test_complete_portal_step_cannot_keep_errors_or_duplicate_names) ... ok
+test_confirmed_author_fields_require_values (packaged_d3e78a214ad0ed1d.SubmissionAuditTests.test_confirmed_author_fields_require_values) ... ok
+test_hardlinked_main_is_not_a_distinct_standalone_file (packaged_d3e78a214ad0ed1d.SubmissionAuditTests.test_hardlinked_main_is_not_a_distinct_standalone_file) ... ok
+test_malformed_enum_values_and_missing_final_state_are_rejected (packaged_d3e78a214ad0ed1d.SubmissionAuditTests.test_malformed_enum_values_and_missing_final_state_are_rejected) ... ok
+test_malformed_xml_is_reported_without_traceback (packaged_d3e78a214ad0ed1d.SubmissionAuditTests.test_malformed_xml_is_reported_without_traceback) ... ok
+test_non_submitted_state_cannot_retain_submission_evidence (packaged_d3e78a214ad0ed1d.SubmissionAuditTests.test_non_submitted_state_cannot_retain_submission_evidence) ... ok
+test_platform_receipt_requires_actual_locator (packaged_d3e78a214ad0ed1d.SubmissionAuditTests.test_platform_receipt_requires_actual_locator) ... ok
+test_preflight_checks_main_hash_and_confirmed_status (packaged_d3e78a214ad0ed1d.SubmissionAuditTests.test_preflight_checks_main_hash_and_confirmed_status) ... ok
+test_relative_paths_and_split_word_runs (packaged_d3e78a214ad0ed1d.SubmissionAuditTests.test_relative_paths_and_split_word_runs) ... ok
+test_resolved_return_requires_saved_correction_evidence (packaged_d3e78a214ad0ed1d.SubmissionAuditTests.test_resolved_return_requires_saved_correction_evidence) ... ok
+test_result_history_preserves_prior_receipt (packaged_d3e78a214ad0ed1d.SubmissionAuditTests.test_result_history_preserves_prior_receipt) ... ok
+test_return_resolve_requires_chronology_and_is_not_rewritable (packaged_d3e78a214ad0ed1d.SubmissionAuditTests.test_return_resolve_requires_chronology_and_is_not_rewritable) ... ok
+test_standalone_must_not_alias_main_and_boolean_number_fails (packaged_d3e78a214ad0ed1d.SubmissionAuditTests.test_standalone_must_not_alias_main_and_boolean_number_fails) ... ok
+test_strict_json_and_nonfinite_write_preserve_previous_state (packaged_d3e78a214ad0ed1d.SubmissionAuditTests.test_strict_json_and_nonfinite_write_preserve_previous_state) ... ok
+test_verified_proof_requires_consistent_observation_and_evidence (packaged_d3e78a214ad0ed1d.SubmissionAuditTests.test_verified_proof_requires_consistent_observation_and_evidence) ... ok
+test_display_numbering_proof_and_return_record (packaged_8a49396a50cadb2f.SubmissionPacketTest.test_display_numbering_proof_and_return_record) ... ok
+test_display_preflight_rejects_embedded_main_table_then_passes (packaged_8a49396a50cadb2f.SubmissionPacketTest.test_display_preflight_rejects_embedded_main_table_then_passes) ... ok
+test_init_validate_and_portal_summary (packaged_8a49396a50cadb2f.SubmissionPacketTest.test_init_validate_and_portal_summary) ... ok
+test_legacy_v1_packet_remains_valid (packaged_8a49396a50cadb2f.SubmissionPacketTest.test_legacy_v1_packet_remains_valid) ... ok
+test_record_platform_receipt_submission_result (packaged_8a49396a50cadb2f.SubmissionPacketTest.test_record_platform_receipt_submission_result) ... ok
+test_record_user_confirmed_submission_result (packaged_8a49396a50cadb2f.SubmissionPacketTest.test_record_user_confirmed_submission_result) ... ok
+test_access_failure_retains_attempted_source_contract (packaged_7d5024f32c4dee27.IntegrityTests.test_access_failure_retains_attempted_source_contract) ... Consider using the pymupdf_layout package for a greatly improved page layout analysis.
+{"text_units": 1, "sections": 0, "visuals": 0}
+{"paper_id": "sha256-0a94405ea7355a88", "created": ["stages/01-question.md", "stages/02-methods.md", "stages/03-results-and-visuals.md", "stages/04-limits.md", "stages/05-conclusion.md", "report.md"]}
+{"stage": "report_assembled", "status": "complete", "artifact": "report.md"}
+ok
+test_block_does_not_generate_preview (packaged_7d5024f32c4dee27.IntegrityTests.test_block_does_not_generate_preview) ... {"text_units": 1, "sections": 0, "visuals": 0}
+{"paper_id": "sha256-26ec1fe28e550471", "created": ["stages/01-question.md", "stages/02-methods.md", "stages/03-results-and-visuals.md", "stages/04-limits.md", "stages/05-conclusion.md", "report.md"]}
+{"stage": "report_assembled", "status": "complete", "artifact": "report.md"}
+ok
+test_changed_claim_source_snapshot_is_blocked (packaged_7d5024f32c4dee27.IntegrityTests.test_changed_claim_source_snapshot_is_blocked) ... {"text_units": 1, "sections": 0, "visuals": 0}
+{"paper_id": "sha256-2d02b305dfe63cb7", "created": ["stages/01-question.md", "stages/02-methods.md", "stages/03-results-and-visuals.md", "stages/04-limits.md", "stages/05-conclusion.md", "report.md"]}
+{"stage": "report_assembled", "status": "complete", "artifact": "report.md"}
+ok
+test_changed_text_is_stale (packaged_7d5024f32c4dee27.IntegrityTests.test_changed_text_is_stale) ... {"text_units": 1, "sections": 0, "visuals": 0}
+ok
+test_duplicate_case_json_key_is_not_accepted (packaged_7d5024f32c4dee27.IntegrityTests.test_duplicate_case_json_key_is_not_accepted) ... {"text_units": 1, "sections": 0, "visuals": 0}
+ok
+test_empty_source_object_does_not_pass (packaged_7d5024f32c4dee27.IntegrityTests.test_empty_source_object_does_not_pass) ... {"text_units": 1, "sections": 0, "visuals": 0}
+{"paper_id": "sha256-2e820e60f8dcc8ce", "created": ["stages/01-question.md", "stages/02-methods.md", "stages/03-results-and-visuals.md", "stages/04-limits.md", "stages/05-conclusion.md", "report.md"]}
+{"stage": "report_assembled", "status": "complete", "artifact": "report.md"}
+ok
+test_failed_build_leaves_no_partial_case (packaged_7d5024f32c4dee27.IntegrityTests.test_failed_build_leaves_no_partial_case) ... {"text_units": 1, "sections": 0, "visuals": 0}
+ok
+test_invalid_upstream_contract_never_becomes_downstream_pass (packaged_7d5024f32c4dee27.IntegrityTests.test_invalid_upstream_contract_never_becomes_downstream_pass) ... {"text_units": 1, "sections": 0, "visuals": 0}
+{"paper_id": "sha256-5f77756802d451de", "created": ["stages/01-question.md", "stages/02-methods.md", "stages/03-results-and-visuals.md", "stages/04-limits.md", "stages/05-conclusion.md", "report.md"]}
+{"stage": "report_assembled", "status": "complete", "artifact": "report.md"}
+ok
+test_late_scaffold_symlink_preserves_earlier_stage (packaged_7d5024f32c4dee27.IntegrityTests.test_late_scaffold_symlink_preserves_earlier_stage) ... {"text_units": 1, "sections": 0, "visuals": 0}
+{"paper_id": "sha256-54101b06fb3bacf7", "created": ["stages/01-question.md", "stages/02-methods.md", "stages/03-results-and-visuals.md", "stages/04-limits.md", "stages/05-conclusion.md", "report.md"]}
+ok
+test_missing_state_is_not_valid (packaged_7d5024f32c4dee27.IntegrityTests.test_missing_state_is_not_valid) ... {"text_units": 1, "sections": 0, "visuals": 0}
+ok
+test_missing_text_is_not_valid (packaged_7d5024f32c4dee27.IntegrityTests.test_missing_text_is_not_valid) ... {"text_units": 1, "sections": 0, "visuals": 0}
+ok
+test_path_traversal_in_case_manifest_is_blocked (packaged_7d5024f32c4dee27.IntegrityTests.test_path_traversal_in_case_manifest_is_blocked) ... {"text_units": 1, "sections": 0, "visuals": 0}
+ok
+test_preview_cannot_replace_source_snapshot (packaged_7d5024f32c4dee27.IntegrityTests.test_preview_cannot_replace_source_snapshot) ... {"text_units": 1, "sections": 0, "visuals": 0}
+{"paper_id": "sha256-16842c429bafaf76", "created": ["stages/01-question.md", "stages/02-methods.md", "stages/03-results-and-visuals.md", "stages/04-limits.md", "stages/05-conclusion.md", "report.md"]}
+{"stage": "report_assembled", "status": "complete", "artifact": "report.md"}
+ok
+test_rebuild_preserves_existing_case (packaged_7d5024f32c4dee27.IntegrityTests.test_rebuild_preserves_existing_case) ... {"text_units": 1, "sections": 0, "visuals": 0}
+ok
+test_stale_source_cannot_be_remarked (packaged_7d5024f32c4dee27.IntegrityTests.test_stale_source_cannot_be_remarked) ... {"text_units": 1, "sections": 0, "visuals": 0}
+ok
+test_symlink_scaffold_does_not_write_outside (packaged_7d5024f32c4dee27.IntegrityTests.test_symlink_scaffold_does_not_write_outside) ... {"text_units": 1, "sections": 0, "visuals": 0}
+ok
+test_unassembled_report_cannot_preview (packaged_7d5024f32c4dee27.IntegrityTests.test_unassembled_report_cannot_preview) ... {"text_units": 1, "sections": 0, "visuals": 0}
+{"paper_id": "sha256-882facd96fff1234", "created": ["stages/01-question.md", "stages/02-methods.md", "stages/03-results-and-visuals.md", "stages/04-limits.md", "stages/05-conclusion.md", "report.md"]}
+ok
+test_unhashed_source_is_review_only (packaged_7d5024f32c4dee27.IntegrityTests.test_unhashed_source_is_review_only) ... {"text_units": 1, "sections": 0, "visuals": 0}
+{"paper_id": "sha256-4f0072f62077d5c2", "created": ["stages/01-question.md", "stages/02-methods.md", "stages/03-results-and-visuals.md", "stages/04-limits.md", "stages/05-conclusion.md", "report.md"]}
+{"stage": "report_assembled", "status": "complete", "artifact": "report.md"}
+ok
+test_upstream_required_fields_cannot_be_dropped_for_preview (packaged_7d5024f32c4dee27.IntegrityTests.test_upstream_required_fields_cannot_be_dropped_for_preview) ... {"text_units": 1, "sections": 0, "visuals": 0}
+{"paper_id": "sha256-5acdb8f2afaa2cbf", "created": ["stages/01-question.md", "stages/02-methods.md", "stages/03-results-and-visuals.md", "stages/04-limits.md", "stages/05-conclusion.md", "report.md"]}
+{"stage": "report_assembled", "status": "complete", "artifact": "report.md"}
+ok
+test_valid_complete_case_previews_without_writing_external (packaged_7d5024f32c4dee27.IntegrityTests.test_valid_complete_case_previews_without_writing_external) ... {"text_units": 1, "sections": 0, "visuals": 0}
+{"paper_id": "sha256-8f0ca8b6c5cc670b", "created": ["stages/01-question.md", "stages/02-methods.md", "stages/03-results-and-visuals.md", "stages/04-limits.md", "stages/05-conclusion.md", "report.md"]}
+{"stage": "report_assembled", "status": "complete", "artifact": "report.md"}
+{"preview": "/private<temporary>/case/litnet-writeback-preview.json", "claim_gate": "PASS"}
+ok
+test_valid_snapshot_contract_still_previews_as_audited (packaged_7d5024f32c4dee27.IntegrityTests.test_valid_snapshot_contract_still_previews_as_audited) ... {"text_units": 1, "sections": 0, "visuals": 0}
+{"paper_id": "sha256-4ca3e5fd7cb19223", "created": ["stages/01-question.md", "stages/02-methods.md", "stages/03-results-and-visuals.md", "stages/04-limits.md", "stages/05-conclusion.md", "report.md"]}
+{"stage": "report_assembled", "status": "complete", "artifact": "report.md"}
+{"preview": "/private<temporary>/case/litnet-writeback-preview.json", "claim_gate": "PASS"}
+ok
+test_wrong_report_audit_is_blocked (packaged_7d5024f32c4dee27.IntegrityTests.test_wrong_report_audit_is_blocked) ... {"text_units": 1, "sections": 0, "visuals": 0}
+{"paper_id": "sha256-7fa631fba884c8cf", "created": ["stages/01-question.md", "stages/02-methods.md", "stages/03-results-and-visuals.md", "stages/04-limits.md", "stages/05-conclusion.md", "report.md"]}
+{"stage": "report_assembled", "status": "complete", "artifact": "report.md"}
+ok
+test_case_records_no_external_model (packaged_8cfe8b05fae9d2ca.PaperCaseTests.test_case_records_no_external_model) ... {"text_units": 3, "sections": 1, "visuals": 0}
+ok
+test_changed_stage_artifact_marks_downstream_stale (packaged_8cfe8b05fae9d2ca.PaperCaseTests.test_changed_stage_artifact_marks_downstream_stale) ... {"text_units": 3, "sections": 1, "visuals": 0}
+ok
+test_detects_unruled_table_continuation (packaged_8cfe8b05fae9d2ca.PaperCaseTests.test_detects_unruled_table_continuation) ... ok
+test_heading_requires_complete_term_or_typography (packaged_8cfe8b05fae9d2ca.PaperCaseTests.test_heading_requires_complete_term_or_typography) ... ok
+test_source_change_is_stale (packaged_8cfe8b05fae9d2ca.PaperCaseTests.test_source_change_is_stale) ... {"text_units": 3, "sections": 1, "visuals": 0}
+ok
+test_standalone_case_scaffold_and_litnet_preview (packaged_8cfe8b05fae9d2ca.PaperCaseTests.test_standalone_case_scaffold_and_litnet_preview) ... {"text_units": 3, "sections": 1, "visuals": 0}
+{"paper_id": "doi-10.0000-test.1", "created": ["stages/01-question.md", "stages/02-methods.md", "stages/03-results-and-visuals.md", "stages/04-limits.md", "stages/05-conclusion.md", "report.md"]}
+{"stage": "report_assembled", "status": "complete", "artifact": "report.md"}
+{"preview": "/private<temporary>/case/litnet-writeback-preview.json", "claim_gate": "PASS"}
+ok
+test_declared_token_budget_cannot_be_nan_or_boolean (packaged_48ed4034a7661f87.EvidenceAuditRegression.test_declared_token_budget_cannot_be_nan_or_boolean) ... created <temporary>/evidence-credentials.json
+added EV-SOURCE
+added EV-SECTION
+added EV-PREV
+added EV-FOOTNOTE
+added EV-TABLE
+updated EV-SECTION; affected 1 credential(s)
+updated EV-PREV; affected 1 credential(s)
+updated EV-FOOTNOTE; affected 1 credential(s)
+updated EV-TABLE; affected 1 credential(s)
+linked EV-SOURCE
+updated EV-SOURCE; affected 1 credential(s)
+ok
+test_direct_store_tampering_rejected_in_pack_validation (packaged_48ed4034a7661f87.EvidenceAuditRegression.test_direct_store_tampering_rejected_in_pack_validation) ... created <temporary>/evidence-credentials.json
+added EV-SOURCE
+added EV-SECTION
+added EV-PREV
+added EV-FOOTNOTE
+added EV-TABLE
+updated EV-SECTION; affected 1 credential(s)
+updated EV-PREV; affected 1 credential(s)
+updated EV-FOOTNOTE; affected 1 credential(s)
+updated EV-TABLE; affected 1 credential(s)
+linked EV-SOURCE
+updated EV-SOURCE; affected 1 credential(s)
+ok
+test_duplicate_context_pack_id_blocks_ledger (packaged_48ed4034a7661f87.EvidenceAuditRegression.test_duplicate_context_pack_id_blocks_ledger) ... created <temporary>/evidence-credentials.json
+added EV-SOURCE
+added EV-SECTION
+added EV-PREV
+added EV-FOOTNOTE
+added EV-TABLE
+updated EV-SECTION; affected 1 credential(s)
+updated EV-PREV; affected 1 credential(s)
+updated EV-FOOTNOTE; affected 1 credential(s)
+updated EV-TABLE; affected 1 credential(s)
+linked EV-SOURCE
+updated EV-SOURCE; affected 1 credential(s)
+duplicate context pack id: PACK
+ok
+test_empty_context_ledger_not_pass (packaged_48ed4034a7661f87.EvidenceAuditRegression.test_empty_context_ledger_not_pass) ... created <temporary>/evidence-credentials.json
+added EV-SOURCE
+added EV-SECTION
+added EV-PREV
+added EV-FOOTNOTE
+added EV-TABLE
+updated EV-SECTION; affected 1 credential(s)
+updated EV-PREV; affected 1 credential(s)
+updated EV-FOOTNOTE; affected 1 credential(s)
+updated EV-TABLE; affected 1 credential(s)
+linked EV-SOURCE
+updated EV-SOURCE; affected 1 credential(s)
+REVIEW: no findings recorded; context completeness is not established
+ok
+test_empty_pack_targets_rejected (packaged_48ed4034a7661f87.EvidenceAuditRegression.test_empty_pack_targets_rejected) ... created <temporary>/evidence-credentials.json
+added EV-SOURCE
+added EV-SECTION
+added EV-PREV
+added EV-FOOTNOTE
+added EV-TABLE
+updated EV-SECTION; affected 1 credential(s)
+updated EV-PREV; affected 1 credential(s)
+updated EV-FOOTNOTE; affected 1 credential(s)
+updated EV-TABLE; affected 1 credential(s)
+linked EV-SOURCE
+updated EV-SOURCE; affected 1 credential(s)
+ok
+test_long_dependency_graph_without_recursion_failure (packaged_48ed4034a7661f87.EvidenceAuditRegression.test_long_dependency_graph_without_recursion_failure) ... ok
+test_nonfinite_bbox_rejected (packaged_48ed4034a7661f87.EvidenceAuditRegression.test_nonfinite_bbox_rejected) ... ok
+test_pack_context_dependencies_included (packaged_48ed4034a7661f87.EvidenceAuditRegression.test_pack_context_dependencies_included) ... created <temporary>/evidence-credentials.json
+added EV-SOURCE
+added EV-SECTION
+added EV-PREV
+added EV-FOOTNOTE
+added EV-TABLE
+updated EV-SECTION; affected 1 credential(s)
+updated EV-PREV; affected 1 credential(s)
+updated EV-FOOTNOTE; affected 1 credential(s)
+updated EV-TABLE; affected 1 credential(s)
+linked EV-SOURCE
+updated EV-SOURCE; affected 1 credential(s)
+ok
+test_pack_current_source_bytes_rechecked (packaged_48ed4034a7661f87.EvidenceAuditRegression.test_pack_current_source_bytes_rechecked) ... created <temporary>/evidence-credentials.json
+added EV-SOURCE
+added EV-SECTION
+added EV-PREV
+added EV-FOOTNOTE
+added EV-TABLE
+updated EV-SECTION; affected 1 credential(s)
+updated EV-PREV; affected 1 credential(s)
+updated EV-FOOTNOTE; affected 1 credential(s)
+updated EV-TABLE; affected 1 credential(s)
+linked EV-SOURCE
+updated EV-SOURCE; affected 1 credential(s)
+ok
+test_pack_duplicated_credential_rejected (packaged_48ed4034a7661f87.EvidenceAuditRegression.test_pack_duplicated_credential_rejected) ... created <temporary>/evidence-credentials.json
+added EV-SOURCE
+added EV-SECTION
+added EV-PREV
+added EV-FOOTNOTE
+added EV-TABLE
+updated EV-SECTION; affected 1 credential(s)
+updated EV-PREV; affected 1 credential(s)
+updated EV-FOOTNOTE; affected 1 credential(s)
+updated EV-TABLE; affected 1 credential(s)
+linked EV-SOURCE
+updated EV-SOURCE; affected 1 credential(s)
+ok
+test_pack_missing_required_credential_rejected (packaged_48ed4034a7661f87.EvidenceAuditRegression.test_pack_missing_required_credential_rejected) ... created <temporary>/evidence-credentials.json
+added EV-SOURCE
+added EV-SECTION
+added EV-PREV
+added EV-FOOTNOTE
+added EV-TABLE
+updated EV-SECTION; affected 1 credential(s)
+updated EV-PREV; affected 1 credential(s)
+updated EV-FOOTNOTE; affected 1 credential(s)
+updated EV-TABLE; affected 1 credential(s)
+linked EV-SOURCE
+updated EV-SOURCE; affected 1 credential(s)
+ok
+test_pack_output_cannot_replace_store (packaged_48ed4034a7661f87.EvidenceAuditRegression.test_pack_output_cannot_replace_store) ... created <temporary>/evidence-credentials.json
+added EV-SOURCE
+added EV-SECTION
+added EV-PREV
+added EV-FOOTNOTE
+added EV-TABLE
+updated EV-SECTION; affected 1 credential(s)
+updated EV-PREV; affected 1 credential(s)
+updated EV-FOOTNOTE; affected 1 credential(s)
+updated EV-TABLE; affected 1 credential(s)
+linked EV-SOURCE
+updated EV-SOURCE; affected 1 credential(s)
+BLOCK: context pack output must differ from store
+ok
+test_pack_rehashed_forged_text_rejected (packaged_48ed4034a7661f87.EvidenceAuditRegression.test_pack_rehashed_forged_text_rejected) ... created <temporary>/evidence-credentials.json
+added EV-SOURCE
+added EV-SECTION
+added EV-PREV
+added EV-FOOTNOTE
+added EV-TABLE
+updated EV-SECTION; affected 1 credential(s)
+updated EV-PREV; affected 1 credential(s)
+updated EV-FOOTNOTE; affected 1 credential(s)
+updated EV-TABLE; affected 1 credential(s)
+linked EV-SOURCE
+updated EV-SOURCE; affected 1 credential(s)
+ok
+test_pack_removed_sources_rejected (packaged_48ed4034a7661f87.EvidenceAuditRegression.test_pack_removed_sources_rejected) ... created <temporary>/evidence-credentials.json
+added EV-SOURCE
+added EV-SECTION
+added EV-PREV
+added EV-FOOTNOTE
+added EV-TABLE
+updated EV-SECTION; affected 1 credential(s)
+updated EV-PREV; affected 1 credential(s)
+updated EV-FOOTNOTE; affected 1 credential(s)
+updated EV-TABLE; affected 1 credential(s)
+linked EV-SOURCE
+updated EV-SOURCE; affected 1 credential(s)
+ok
+test_source_without_coverage_dependencies_not_pass (packaged_48ed4034a7661f87.EvidenceAuditRegression.test_source_without_coverage_dependencies_not_pass) ... created <temporary>/evidence-credentials.json
+added S
+ok
+test_strict_json_rejects_overflow_and_duplicate_keys (packaged_48ed4034a7661f87.EvidenceAuditRegression.test_strict_json_rejects_overflow_and_duplicate_keys) ... ok
+test_duplicate_cases_do_not_establish_independence (packaged_48ed4034a7661f87.JudgmentAuditRegression.test_duplicate_cases_do_not_establish_independence) ... PASS: created <temporary>/judgment-learning/FIND-001.json
+ok
+test_guided_example_must_differ_from_baseline (packaged_48ed4034a7661f87.JudgmentAuditRegression.test_guided_example_must_differ_from_baseline) ... PASS: created <temporary>/judgment-learning/FIND-001.json
+ok
+test_changed_finding_text_invalidates_current_ruling (packaged_48ed4034a7661f87.LedgerAuditRegression.test_changed_finding_text_invalidates_current_ruling) ... created <temporary>/review-ledger.json
+assigned agent:METHOD
+added SRC-001
+added FIND-001
+recorded RVCRED-001
+ok
+test_cross_finding_credential_rejected (packaged_48ed4034a7661f87.LedgerAuditRegression.test_cross_finding_credential_rejected) ... created <temporary>/review-ledger.json
+assigned agent:METHOD
+added SRC-001
+added FIND-001
+recorded RVCRED-001
+added FIND-002
+ok
+test_current_credential_snapshot_mismatch_rejected (packaged_48ed4034a7661f87.LedgerAuditRegression.test_current_credential_snapshot_mismatch_rejected) ... created <temporary>/review-ledger.json
+assigned agent:METHOD
+added SRC-001
+added FIND-001
+recorded RVCRED-001
+ok
+test_empty_ledger_gate_not_pass (packaged_48ed4034a7661f87.LedgerAuditRegression.test_empty_ledger_gate_not_pass) ... created <temporary>/review-ledger.json
+assigned agent:METHOD
+added SRC-001
+REVIEW: no findings recorded; review completeness is not established
+ok
+test_malformed_enums_fail_closed (packaged_48ed4034a7661f87.LedgerAuditRegression.test_malformed_enums_fail_closed) ... created <temporary>/review-ledger.json
+assigned agent:METHOD
+added SRC-001
+ok
+test_single_agent_is_not_agent_consensus (packaged_48ed4034a7661f87.LedgerAuditRegression.test_single_agent_is_not_agent_consensus) ... created <temporary>/review-ledger.json
+assigned agent:METHOD
+added SRC-001
+added FIND-001
+credentials[0].agent_consensus requires at least two distinct agents
+ok
+test_changed_credential_content_fails_hash (packaged_cfde6e6af1ee6ca6.EvidenceCredentialTests.test_changed_credential_content_fails_hash) ... created <temporary>/evidence-credentials.json
+added EV-SOURCE
+added EV-SECTION
+added EV-PREV
+added EV-FOOTNOTE
+added EV-TABLE
+updated EV-SECTION; affected 1 credential(s)
+updated EV-PREV; affected 1 credential(s)
+updated EV-FOOTNOTE; affected 1 credential(s)
+updated EV-TABLE; affected 1 credential(s)
+linked EV-SOURCE
+updated EV-SOURCE; affected 1 credential(s)
+ok
+test_context_pack_contains_dependency_parent_and_adjacent (packaged_cfde6e6af1ee6ca6.EvidenceCredentialTests.test_context_pack_contains_dependency_parent_and_adjacent) ... created <temporary>/evidence-credentials.json
+added EV-SOURCE
+added EV-SECTION
+added EV-PREV
+added EV-FOOTNOTE
+added EV-TABLE
+updated EV-SECTION; affected 1 credential(s)
+updated EV-PREV; affected 1 credential(s)
+updated EV-FOOTNOTE; affected 1 credential(s)
+updated EV-TABLE; affected 1 credential(s)
+linked EV-SOURCE
+updated EV-SOURCE; affected 1 credential(s)
+ok
+test_invalidation_propagates_to_dependents_and_source (packaged_cfde6e6af1ee6ca6.EvidenceCredentialTests.test_invalidation_propagates_to_dependents_and_source) ... created <temporary>/evidence-credentials.json
+added EV-SOURCE
+added EV-SECTION
+added EV-PREV
+added EV-FOOTNOTE
+added EV-TABLE
+updated EV-SECTION; affected 1 credential(s)
+updated EV-PREV; affected 1 credential(s)
+updated EV-FOOTNOTE; affected 1 credential(s)
+updated EV-TABLE; affected 1 credential(s)
+linked EV-SOURCE
+updated EV-SOURCE; affected 1 credential(s)
+updated EV-FOOTNOTE; affected 3 credential(s)
+ok
+test_large_batch_import_keeps_pack_bounded (packaged_cfde6e6af1ee6ca6.EvidenceCredentialTests.test_large_batch_import_keeps_pack_bounded) ... created <temporary>/evidence-credentials.json
+imported 1000 credential(s)
+ok
+test_ledger_context_is_review_then_pass (packaged_cfde6e6af1ee6ca6.EvidenceCredentialTests.test_ledger_context_is_review_then_pass) ... created <temporary>/evidence-credentials.json
+added EV-SOURCE
+added EV-SECTION
+added EV-PREV
+added EV-FOOTNOTE
+added EV-TABLE
+updated EV-SECTION; affected 1 credential(s)
+updated EV-PREV; affected 1 credential(s)
+updated EV-FOOTNOTE; affected 1 credential(s)
+updated EV-TABLE; affected 1 credential(s)
+linked EV-SOURCE
+updated EV-SOURCE; affected 1 credential(s)
+REVIEW: findings without evidence context: FIND-001
+PASS: every finding has a current evidence credential context pack
+ok
+test_old_pack_fails_after_store_status_change (packaged_cfde6e6af1ee6ca6.EvidenceCredentialTests.test_old_pack_fails_after_store_status_change) ... created <temporary>/evidence-credentials.json
+added EV-SOURCE
+added EV-SECTION
+added EV-PREV
+added EV-FOOTNOTE
+added EV-TABLE
+updated EV-SECTION; affected 1 credential(s)
+updated EV-PREV; affected 1 credential(s)
+updated EV-FOOTNOTE; affected 1 credential(s)
+updated EV-TABLE; affected 1 credential(s)
+linked EV-SOURCE
+updated EV-SOURCE; affected 1 credential(s)
+updated EV-TABLE; affected 2 credential(s)
+ok
+test_pack_limit_blocks_without_truncating_dependencies (packaged_cfde6e6af1ee6ca6.EvidenceCredentialTests.test_pack_limit_blocks_without_truncating_dependencies) ... created <temporary>/evidence-credentials.json
+added EV-SOURCE
+added EV-SECTION
+added EV-PREV
+added EV-FOOTNOTE
+added EV-TABLE
+updated EV-SECTION; affected 1 credential(s)
+updated EV-PREV; affected 1 credential(s)
+updated EV-FOOTNOTE; affected 1 credential(s)
+updated EV-TABLE; affected 1 credential(s)
+linked EV-SOURCE
+updated EV-SOURCE; affected 1 credential(s)
+ok
+test_parent_and_adjacent_links_cannot_cross_sources (packaged_cfde6e6af1ee6ca6.EvidenceCredentialTests.test_parent_and_adjacent_links_cannot_cross_sources) ... created <temporary>/evidence-credentials.json
+added EV-SOURCE-A
+added EV-SOURCE-B
+credentials[2].parent_id crosses source boundary: EV-SOURCE-B
+ok
+test_required_dependency_cycle_is_rejected (packaged_cfde6e6af1ee6ca6.EvidenceCredentialTests.test_required_dependency_cycle_is_rejected) ... created <temporary>/evidence-credentials.json
+added EV-SOURCE
+added EV-A
+added EV-B
+required dependency cycle: EV-A -> EV-B -> EV-A
+ok
+test_source_cannot_verify_before_required_children (packaged_cfde6e6af1ee6ca6.EvidenceCredentialTests.test_source_cannot_verify_before_required_children) ... created <temporary>/evidence-credentials.json
+added EV-SOURCE
+added EV-PAGE
+linked EV-SOURCE
+cannot verify EV-SOURCE; required dependencies not verified: EV-PAGE
+ok
+test_source_file_change_blocks_gate_and_pack (packaged_cfde6e6af1ee6ca6.EvidenceCredentialTests.test_source_file_change_blocks_gate_and_pack) ... created <temporary>/evidence-credentials.json
+added EV-SOURCE
+added EV-SECTION
+added EV-PREV
+added EV-FOOTNOTE
+added EV-TABLE
+updated EV-SECTION; affected 1 credential(s)
+updated EV-PREV; affected 1 credential(s)
+updated EV-FOOTNOTE; affected 1 credential(s)
+updated EV-TABLE; affected 1 credential(s)
+linked EV-SOURCE
+updated EV-SOURCE; affected 1 credential(s)
+ok
+test_template_matches_schema (packaged_cfde6e6af1ee6ca6.EvidenceCredentialTests.test_template_matches_schema) ... ok
+test_token_budget_blocks_without_truncating_context (packaged_cfde6e6af1ee6ca6.EvidenceCredentialTests.test_token_budget_blocks_without_truncating_context) ... created <temporary>/evidence-credentials.json
+added EV-SOURCE
+added EV-SECTION
+added EV-PREV
+added EV-FOOTNOTE
+added EV-TABLE
+updated EV-SECTION; affected 1 credential(s)
+updated EV-PREV; affected 1 credential(s)
+updated EV-FOOTNOTE; affected 1 credential(s)
+updated EV-TABLE; affected 1 credential(s)
+linked EV-SOURCE
+updated EV-SOURCE; affected 1 credential(s)
+ok
+test_verified_source_gate_passes (packaged_cfde6e6af1ee6ca6.EvidenceCredentialTests.test_verified_source_gate_passes) ... created <temporary>/evidence-credentials.json
+added EV-SOURCE
+added EV-SECTION
+added EV-PREV
+added EV-FOOTNOTE
+added EV-TABLE
+updated EV-SECTION; affected 1 credential(s)
+updated EV-PREV; affected 1 credential(s)
+updated EV-FOOTNOTE; affected 1 credential(s)
+updated EV-TABLE; affected 1 credential(s)
+linked EV-SOURCE
+updated EV-SOURCE; affected 1 credential(s)
+ok
+test_body_reporting_blocks_resolved_disposition (packaged_8b0c63e580413812.JudgmentLearningTests.test_body_reporting_blocks_resolved_disposition) ... PASS: created <temporary>/judgment-learning/FIND-001.json
+ok
+test_complete_guided_record_passes_task_readiness (packaged_8b0c63e580413812.JudgmentLearningTests.test_complete_guided_record_passes_task_readiness) ... PASS: created <temporary>/judgment-learning/FIND-001.json
+ok
+test_complete_record_passes_synthesis (packaged_8b0c63e580413812.JudgmentLearningTests.test_complete_record_passes_synthesis) ... PASS: created <temporary>/judgment-learning/FIND-001.json
+ok
+test_critical_miss_prevents_mastery (packaged_8b0c63e580413812.JudgmentLearningTests.test_critical_miss_prevents_mastery) ... PASS: created <temporary>/judgment-learning/FIND-001.json
+ok
+test_delegated_review_does_not_require_user_learning (packaged_8b0c63e580413812.JudgmentLearningTests.test_delegated_review_does_not_require_user_learning) ... PASS: created <temporary>/judgment-learning/FIND-001.json
+ok
+test_delegated_review_rejects_misattributed_user_judgment (packaged_8b0c63e580413812.JudgmentLearningTests.test_delegated_review_rejects_misattributed_user_judgment) ... PASS: created <temporary>/judgment-learning/FIND-001.json
+ok
+test_delegated_review_requires_identity_and_supported_disposition (packaged_8b0c63e580413812.JudgmentLearningTests.test_delegated_review_requires_identity_and_supported_disposition) ... PASS: created <temporary>/judgment-learning/FIND-001.json
+ok
+test_delegated_review_still_requires_all_verification (packaged_8b0c63e580413812.JudgmentLearningTests.test_delegated_review_still_requires_all_verification) ... PASS: created <temporary>/judgment-learning/FIND-001.json
+ok
+test_delivery_requires_cleanliness_check (packaged_8b0c63e580413812.JudgmentLearningTests.test_delivery_requires_cleanliness_check) ... PASS: created <temporary>/judgment-learning/FIND-001.json
+ok
+test_guided_mode_requires_baseline_and_worked_example (packaged_8b0c63e580413812.JudgmentLearningTests.test_guided_mode_requires_baseline_and_worked_example) ... PASS: created <temporary>/judgment-learning/FIND-001.json
+ok
+test_initial_template_blocks_synthesis (packaged_8b0c63e580413812.JudgmentLearningTests.test_initial_template_blocks_synthesis) ... PASS: created <temporary>/judgment-learning/FIND-001.json
+ok
+test_mastery_uses_predeclared_case_requirement (packaged_8b0c63e580413812.JudgmentLearningTests.test_mastery_uses_predeclared_case_requirement) ... PASS: created <temporary>/judgment-learning/FIND-001.json
+ok
+test_mentioned_does_not_imply_sufficient (packaged_8b0c63e580413812.JudgmentLearningTests.test_mentioned_does_not_imply_sufficient) ... PASS: created <temporary>/judgment-learning/FIND-001.json
+ok
+test_mode_off_returns_review_not_pass (packaged_8b0c63e580413812.JudgmentLearningTests.test_mode_off_returns_review_not_pass) ... PASS: created <temporary>/judgment-learning/FIND-001.json
+ok
+test_task_readiness_does_not_claim_mastery (packaged_8b0c63e580413812.JudgmentLearningTests.test_task_readiness_does_not_claim_mastery) ... PASS: created <temporary>/judgment-learning/FIND-001.json
+ok
+test_template_is_structurally_valid (packaged_8b0c63e580413812.JudgmentLearningTests.test_template_is_structurally_valid) ... ok
+test_transfer_needs_practice_returns_review (packaged_8b0c63e580413812.JudgmentLearningTests.test_transfer_needs_practice_returns_review) ... PASS: created <temporary>/judgment-learning/FIND-001.json
+ok
+test_advisory_credential_cannot_withdraw_a_finding (packaged_46b9d9212605d317.ReviewLedgerTests.test_advisory_credential_cannot_withdraw_a_finding) ... created <temporary>/review-ledger.json
+assigned agent:METHOD
+added SRC-001
+added FIND-001
+updated FIND-001
+credentials[0].advisory credential cannot withdraw a finding
+ok
+test_changed_credential_fails_hash_validation (packaged_46b9d9212605d317.ReviewLedgerTests.test_changed_credential_fails_hash_validation) ... created <temporary>/review-ledger.json
+assigned agent:METHOD
+added SRC-001
+added FIND-001
+updated FIND-001
+recorded RVCRED-001
+ok
+test_closed_status_requires_resolution_note (packaged_46b9d9212605d317.ReviewLedgerTests.test_closed_status_requires_resolution_note) ... created <temporary>/review-ledger.json
+assigned agent:METHOD
+added SRC-001
+added FIND-001
+findings[0].answered requires a resolution_note
+ok
+test_context_pack_and_evidence_credentials_must_be_paired (packaged_46b9d9212605d317.ReviewLedgerTests.test_context_pack_and_evidence_credentials_must_be_paired) ... created <temporary>/review-ledger.json
+assigned agent:METHOD
+added SRC-001
+findings[0].context_pack_id is required with evidence_credential_ids
+ok
+test_credential_snapshots_finding_and_hashes (packaged_46b9d9212605d317.ReviewLedgerTests.test_credential_snapshots_finding_and_hashes) ... created <temporary>/review-ledger.json
+assigned agent:METHOD
+added SRC-001
+added FIND-001
+updated FIND-001
+recorded RVCRED-001
+ok
+test_finding_links_evidence_credentials_and_context_pack (packaged_46b9d9212605d317.ReviewLedgerTests.test_finding_links_evidence_credentials_and_context_pack) ... created <temporary>/review-ledger.json
+assigned agent:METHOD
+added SRC-001
+added FIND-001
+updated FIND-001
+recorded RVCRED-001
+ok
+test_finding_requires_registered_reviewer (packaged_46b9d9212605d317.ReviewLedgerTests.test_finding_requires_registered_reviewer) ... created <temporary>/review-ledger.json
+assigned agent:METHOD
+added SRC-001
+findings[0].raised_by references missing reviewer: agent:UNKNOWN
+ok
+test_finding_requires_registered_source (packaged_46b9d9212605d317.ReviewLedgerTests.test_finding_requires_registered_source) ... created <temporary>/review-ledger.json
+assigned agent:METHOD
+added SRC-001
+findings[0].evidence_ids references missing source: SRC-MISSING
+ok
+test_gate_reports_block_review_and_pass (packaged_46b9d9212605d317.ReviewLedgerTests.test_gate_reports_block_review_and_pass) ... created <temporary>/review-ledger.json
+assigned agent:METHOD
+added SRC-001
+added FIND-001
+added FIND-002
+BLOCK: 1 open blocking findings
+updated FIND-001
+REVIEW: 1 open non-blocking findings
+updated FIND-002
+PASS: every finding has a recorded outcome; disposition only, not acceptance or evidence freshness
+ok
+test_human_confirmed_requires_human_identifier (packaged_46b9d9212605d317.ReviewLedgerTests.test_human_confirmed_requires_human_identifier) ... created <temporary>/review-ledger.json
+assigned agent:METHOD
+added SRC-001
+added FIND-001
+updated FIND-001
+credentials[0].human_confirmed requires a human: identifier
+ok
+test_init_creates_empty_ledger (packaged_46b9d9212605d317.ReviewLedgerTests.test_init_creates_empty_ledger) ... created <temporary>/review-ledger.json
+assigned agent:METHOD
+added SRC-001
+ok
+test_open_blocking_finding_blocks_synthesis_stage (packaged_46b9d9212605d317.ReviewLedgerTests.test_open_blocking_finding_blocks_synthesis_stage) ... created <temporary>/review-ledger.json
+assigned agent:METHOD
+added SRC-001
+added FIND-001
+ok
+test_template_matches_schema (packaged_46b9d9212605d317.ReviewLedgerTests.test_template_matches_schema) ... ok
+test_withdrawn_requires_evidence (packaged_46b9d9212605d317.ReviewLedgerTests.test_withdrawn_requires_evidence) ... created <temporary>/review-ledger.json
+assigned agent:METHOD
+added SRC-001
+added FIND-001
+findings[0].withdrawn requires at least one evidence id
+updated FIND-001
+ok
+test_ai_assisted_requires_explicit_user_role (packaged_d1b1a52ab19d6941.ProfileAuditTests.test_ai_assisted_requires_explicit_user_role) ... ok
+test_invalid_enum_and_array_types_never_crash (packaged_d1b1a52ab19d6941.ProfileAuditTests.test_invalid_enum_and_array_types_never_crash) ... ok
+test_skip_basics_requires_supported_named_capability (packaged_d1b1a52ab19d6941.ProfileAuditTests.test_skip_basics_requires_supported_named_capability) ... ok
+test_strict_profile_json_rejects_duplicates_and_nonfinite_numbers (packaged_d1b1a52ab19d6941.ProfileAuditTests.test_strict_profile_json_rejects_duplicates_and_nonfinite_numbers) ... ok
+test_unknown_or_external_origin_cannot_prove_application_or_articulation (packaged_d1b1a52ab19d6941.ProfileAuditTests.test_unknown_or_external_origin_cannot_prove_application_or_articulation) ... ok
+test_changed_ctime_detects_content_even_with_restored_size_and_mtime (packaged_d1b1a52ab19d6941.ScanAuditTests.test_changed_ctime_detects_content_even_with_restored_size_and_mtime) ... ok
+test_concurrent_cli_scans_keep_manifest_at_latest_committed_run (packaged_d1b1a52ab19d6941.ScanAuditTests.test_concurrent_cli_scans_keep_manifest_at_latest_committed_run) ... ok
+test_expanded_office_size_limit_is_enforced (packaged_d1b1a52ab19d6941.ScanAuditTests.test_expanded_office_size_limit_is_enforced) ... ok
+test_explicit_sensitive_directory_root_is_never_extracted (packaged_d1b1a52ab19d6941.ScanAuditTests.test_explicit_sensitive_directory_root_is_never_extracted) ... ok
+test_foreign_database_and_hardlinked_input_are_not_modified (packaged_d1b1a52ab19d6941.ScanAuditTests.test_foreign_database_and_hardlinked_input_are_not_modified) ... ok
+test_inaccessible_walk_retains_but_hides_stale_text_and_retries (packaged_d1b1a52ab19d6941.ScanAuditTests.test_inaccessible_walk_retains_but_hides_stale_text_and_retries) ... ok
+test_index_own_state_is_excluded_even_with_nonstandard_name (packaged_d1b1a52ab19d6941.ScanAuditTests.test_index_own_state_is_excluded_even_with_nonstandard_name) ... ok
+test_limits_reextract_unchanged_files (packaged_d1b1a52ab19d6941.ScanAuditTests.test_limits_reextract_unchanged_files) ... ok
+test_manifest_is_private_and_reports_incomplete_extraction (packaged_d1b1a52ab19d6941.ScanAuditTests.test_manifest_is_private_and_reports_incomplete_extraction) ... ok
+test_nonpositive_limits_fail_before_state_creation (packaged_d1b1a52ab19d6941.ScanAuditTests.test_nonpositive_limits_fail_before_state_creation) ... ok
+test_read_commands_do_not_create_missing_index (packaged_d1b1a52ab19d6941.ScanAuditTests.test_read_commands_do_not_create_missing_index) ... ok
+test_regular_file_only_and_symlinks_are_skipped (packaged_d1b1a52ab19d6941.ScanAuditTests.test_regular_file_only_and_symlinks_are_skipped) ... ok
+test_retry_unavailable_extractor_without_file_metadata_change (packaged_d1b1a52ab19d6941.ScanAuditTests.test_retry_unavailable_extractor_without_file_metadata_change) ... ok
+test_sensitive_policy_is_applied_before_cache_reuse (packaged_d1b1a52ab19d6941.ScanAuditTests.test_sensitive_policy_is_applied_before_cache_reuse) ... ok
+test_true_deletion_and_parent_child_scope_changes_are_reconciled (packaged_d1b1a52ab19d6941.ScanAuditTests.test_true_deletion_and_parent_child_scope_changes_are_reconciled) ... ok
+test_truncation_preserves_multibyte_unicode (packaged_d1b1a52ab19d6941.ScanAuditTests.test_truncation_preserves_multibyte_unicode) ... ok
+test_utf16_text_and_broken_office_xml (packaged_d1b1a52ab19d6941.ScanAuditTests.test_utf16_text_and_broken_office_xml) ... ok
+test_agent_consensus_accepts_agent_identifier (packaged_38f06354f1be7b71.PassportCredentialTests.test_agent_consensus_accepts_agent_identifier) ... created <temporary>/passport.json
+recorded RCRED-001
+ok
+test_changed_credential_fails_hash_validation (packaged_38f06354f1be7b71.PassportCredentialTests.test_changed_credential_fails_hash_validation) ... created <temporary>/passport.json
+recorded RCRED-001
+ok
+test_evidence_basis_requires_evidence_id (packaged_38f06354f1be7b71.PassportCredentialTests.test_evidence_basis_requires_evidence_id) ... created <temporary>/passport.json
+credentials[0].evidence basis requires at least one evidence id
+ok
+test_human_confirmation_requires_human_identifier (packaged_38f06354f1be7b71.PassportCredentialTests.test_human_confirmation_requires_human_identifier) ... created <temporary>/passport.json
+credentials[0].human_confirmed requires a human: identifier
+ok
+test_init_contains_credentials (packaged_38f06354f1be7b71.PassportCredentialTests.test_init_contains_credentials) ... created <temporary>/passport.json
+ok
+test_legacy_passport_without_credentials_remains_valid (packaged_38f06354f1be7b71.PassportCredentialTests.test_legacy_passport_without_credentials_remains_valid) ... ok
+test_missing_superseded_credential_fails (packaged_38f06354f1be7b71.PassportCredentialTests.test_missing_superseded_credential_fails) ... created <temporary>/passport.json
+recorded RCRED-001
+ok
+test_record_credential_adds_decision_hash_and_audit (packaged_38f06354f1be7b71.PassportCredentialTests.test_record_credential_adds_decision_hash_and_audit) ... created <temporary>/passport.json
+recorded RCRED-001
+ok
+test_cli_concurrent_writers_preserve_both_materials (packaged_d9dc4050038fc325.PassportAuditTests.test_cli_concurrent_writers_preserve_both_materials) ... created <temporary>/passport.json
+ok
+test_historical_superseded_material_accepts_one_successor_only (packaged_d9dc4050038fc325.PassportAuditTests.test_historical_superseded_material_accepts_one_successor_only) ... created <temporary>/passport.json
+added M1
+added M2
+supersedes-id already has a successor; material supersession must not branch
+added M3
+ok
+test_invalid_confirmers_do_not_mutate_file (packaged_d9dc4050038fc325.PassportAuditTests.test_invalid_confirmers_do_not_mutate_file) ... created <temporary>/passport.json
+credentials[0].settled_by must contain human: or agent: identifiers
+credentials[0].settled_by must contain human: or agent: identifiers
+credentials[0].agent_consensus requires at least two distinct agents
+credentials[0].settled_by contains duplicate identifiers
+ok
+test_invalid_existing_document_and_missing_cli_do_not_crash (packaged_d9dc4050038fc325.PassportAuditTests.test_invalid_existing_document_and_missing_cli_do_not_crash) ... created <temporary>/passport.json
+missing top-level field: schema_version
+missing top-level field: project_id
+missing top-level field: title
+missing top-level field: stage
+missing top-level field: updated_at
+missing top-level field: decisions
+missing top-level field: unknowns
+missing top-level field: handoffs
+missing top-level field: audit_log
+ok
+test_live_decision_must_match_immutable_snapshot (packaged_d9dc4050038fc325.PassportAuditTests.test_live_decision_must_match_immutable_snapshot) ... created <temporary>/passport.json
+recorded C1
+ok
+test_malformed_json_types_return_validation_errors (packaged_d9dc4050038fc325.PassportAuditTests.test_malformed_json_types_return_validation_errors) ... created <temporary>/passport.json
+added M1
+recorded C1
+ok
+test_material_revision_invalidates_dependent_confirmed_decision_and_handoff (packaged_d9dc4050038fc325.PassportAuditTests.test_material_revision_invalidates_dependent_confirmed_decision_and_handoff) ... created <temporary>/passport.json
+added M1
+recorded C1
+added M2
+ok
+test_scalar_required_fields_and_timestamps_fail (packaged_d9dc4050038fc325.PassportAuditTests.test_scalar_required_fields_and_timestamps_fail) ... created <temporary>/passport.json
+ok
+test_self_supersession_and_orphan_reciprocal_link_fail (packaged_d9dc4050038fc325.PassportAuditTests.test_self_supersession_and_orphan_reciprocal_link_fail) ... created <temporary>/passport.json
+recorded C1
+ok
+test_strict_json_and_nonfinite_write_preserve_previous_state (packaged_d9dc4050038fc325.PassportAuditTests.test_strict_json_and_nonfinite_write_preserve_previous_state) ... created <temporary>/passport.json
+ok
+test_supersession_preserves_old_credential_and_invalidates_decision (packaged_d9dc4050038fc325.PassportAuditTests.test_supersession_preserves_old_credential_and_invalidates_decision) ... created <temporary>/passport.json
+recorded C1
+recorded C2
+ok
+test_completed_manuscript_routes_to_submission (packaged_f98b3ba8aeef5a1a.JournalSubmissionRouteTest.test_completed_manuscript_routes_to_submission) ... ok
+test_handoff_is_listed_and_keeps_human_submit (packaged_f98b3ba8aeef5a1a.JournalSubmissionRouteTest.test_handoff_is_listed_and_keeps_human_submit) ... ok
+test_anchor_manifest_cannot_overwrite_original (packaged_b05b5982d42501bb.PatchRegression.test_anchor_manifest_cannot_overwrite_original) ... ok
+test_anchor_paths_must_be_distinct (packaged_b05b5982d42501bb.PatchRegression.test_anchor_paths_must_be_distinct) ... ok
+test_apply_preserves_untouched_bytes (packaged_b05b5982d42501bb.PatchRegression.test_apply_preserves_untouched_bytes) ... anchored 3 blocks
+applied 1 changes; preserved 2/3 blocks
+ok
+test_apply_report_cannot_replace_original (packaged_b05b5982d42501bb.PatchRegression.test_apply_report_cannot_replace_original) ... anchored 3 blocks
+ok
+test_apply_requires_exact_patch_confirmation (packaged_b05b5982d42501bb.PatchRegression.test_apply_requires_exact_patch_confirmation) ... anchored 3 blocks
+apply requires --confirm-patch-sha256 matching the approved patch bytes
+ok
+test_changed_patch_confirmation_rejected (packaged_b05b5982d42501bb.PatchRegression.test_changed_patch_confirmation_rejected) ... anchored 3 blocks
+apply requires --confirm-patch-sha256 matching the approved patch bytes
+ok
+test_empty_issue_ids_rejected (packaged_b05b5982d42501bb.PatchRegression.test_empty_issue_ids_rejected) ... anchored 3 blocks
+ok
+test_failed_second_output_commit_rolls_back_first (packaged_b05b5982d42501bb.PatchRegression.test_failed_second_output_commit_rolls_back_first) ... ok
+test_hardlink_alias_cannot_overwrite_source (packaged_b05b5982d42501bb.PatchRegression.test_hardlink_alias_cannot_overwrite_source) ... ok
+test_invalid_report_parent_does_not_leave_partial_output (packaged_b05b5982d42501bb.PatchRegression.test_invalid_report_parent_does_not_leave_partial_output) ... anchored 3 blocks
+ok
+test_manifest_extra_or_duplicate_blocks_rejected (packaged_b05b5982d42501bb.PatchRegression.test_manifest_extra_or_duplicate_blocks_rejected) ... anchored 3 blocks
+ok
+test_roundtrip_preserves_bytes_and_fenced_blank_lines (packaged_b05b5982d42501bb.PatchRegression.test_roundtrip_preserves_bytes_and_fenced_blank_lines) ... anchored 3 blocks
+ok
+test_yaml_frontmatter_is_not_broken_by_marker (packaged_b05b5982d42501bb.PatchRegression.test_yaml_frontmatter_is_not_broken_by_marker) ... anchored 2 blocks
+ok
+test_api_error_is_not_zero_hits (packaged_c08a0c97726fd981.AuditRegressionTests.test_api_error_is_not_zero_hits) ... ok
+test_empty_records_are_not_successful_imports (packaged_c08a0c97726fd981.AuditRegressionTests.test_empty_records_are_not_successful_imports) ... ok
+test_import_missing_records_does_not_create_output (packaged_c08a0c97726fd981.AuditRegressionTests.test_import_missing_records_does_not_create_output) ... {"error": "records must be a list"}
+ok
+test_import_rejects_entire_batch_without_partial_merge (packaged_c08a0c97726fd981.AuditRegressionTests.test_import_rejects_entire_batch_without_partial_merge) ... ok
+test_input_and_output_aliases_are_rejected (packaged_c08a0c97726fd981.AuditRegressionTests.test_input_and_output_aliases_are_rejected) ... ok
+test_malformed_strategy_types_fail_closed (packaged_c08a0c97726fd981.AuditRegressionTests.test_malformed_strategy_types_fail_closed) ... ok
+test_missing_concept_blocks_executable_query_and_preserves_exclusions (packaged_c08a0c97726fd981.AuditRegressionTests.test_missing_concept_blocks_executable_query_and_preserves_exclusions) ... ok
+test_numeric_concept_id_fails_without_keyerror (packaged_c08a0c97726fd981.AuditRegressionTests.test_numeric_concept_id_fails_without_keyerror) ... ok
+test_pubmed_short_wildcard_prefix_has_warning (packaged_c08a0c97726fd981.AuditRegressionTests.test_pubmed_short_wildcard_prefix_has_warning) ... ok
+test_query_syntax_is_not_treated_as_literal_term (packaged_c08a0c97726fd981.AuditRegressionTests.test_query_syntax_is_not_treated_as_literal_term) ... ok
+test_real_zero_hits_remains_valid (packaged_c08a0c97726fd981.AuditRegressionTests.test_real_zero_hits_remains_valid) ... ok
+test_rejected_heading_stays_excluded_in_draft_mode (packaged_c08a0c97726fd981.AuditRegressionTests.test_rejected_heading_stays_excluded_in_draft_mode) ... ok
+test_render_cli_preserves_input_on_alias (packaged_c08a0c97726fd981.AuditRegressionTests.test_render_cli_preserves_input_on_alias) ... {"error": "output/report paths must be distinct from one another and from inputs"}
+ok
+test_strict_json_rejects_duplicate_and_nonfinite_values (packaged_c08a0c97726fd981.AuditRegressionTests.test_strict_json_rejects_duplicate_and_nonfinite_values) ... ok
+test_string_false_is_not_boolean_false (packaged_c08a0c97726fd981.AuditRegressionTests.test_string_false_is_not_boolean_false) ... ok
+test_unrelated_mesh_node_is_not_verified (packaged_c08a0c97726fd981.AuditRegressionTests.test_unrelated_mesh_node_is_not_verified) ... ok
+test_verified_heading_without_provenance_is_rejected (packaged_c08a0c97726fd981.AuditRegressionTests.test_verified_heading_without_provenance_is_rejected) ... ok
+test_verified_import_replaces_matching_candidate (packaged_c08a0c97726fd981.AuditRegressionTests.test_verified_import_replaces_matching_candidate) ... ok
+test_wildcard_phrase_is_quoted_as_a_unit (packaged_c08a0c97726fd981.AuditRegressionTests.test_wildcard_phrase_is_quoted_as_a_unit) ... ok
+test_cli_template_is_valid_json (packaged_cd3a7c35a12f7926.ImportTests.test_cli_template_is_valid_json) ... ok
+test_output_can_be_serialized (packaged_cd3a7c35a12f7926.ImportTests.test_output_can_be_serialized) ... ok
+test_verified_record_requires_source_and_date (packaged_cd3a7c35a12f7926.ImportTests.test_verified_record_requires_source_and_date) ... ok
+test_verified_subscription_record_is_merged (packaged_cd3a7c35a12f7926.ImportTests.test_verified_subscription_record_is_merged) ... ok
+test_candidates_can_be_rendered_as_draft (packaged_cd3a7c35a12f7926.RenderTests.test_candidates_can_be_rendered_as_draft) ... ok
+test_markdown_contains_each_query (packaged_cd3a7c35a12f7926.RenderTests.test_markdown_contains_each_query) ... ok
+test_mesh_lookup_parses_compact_json_ld (packaged_cd3a7c35a12f7926.RenderTests.test_mesh_lookup_parses_compact_json_ld) ... ok
+test_ovid_exploded_focus_places_star_on_heading (packaged_cd3a7c35a12f7926.RenderTests.test_ovid_exploded_focus_places_star_on_heading) ... ok
+test_ovid_medline_has_ovid_fields (packaged_cd3a7c35a12f7926.RenderTests.test_ovid_medline_has_ovid_fields) ... ok
+test_proprietary_public_api_status_is_rejected (packaged_cd3a7c35a12f7926.RenderTests.test_proprietary_public_api_status_is_rejected) ... ok
+test_psycinfo_platforms_use_distinct_syntax (packaged_cd3a7c35a12f7926.RenderTests.test_psycinfo_platforms_use_distinct_syntax) ... ok
+test_pubmed_uses_mesh_and_tiab (packaged_cd3a7c35a12f7926.RenderTests.test_pubmed_uses_mesh_and_tiab) ... ok
+test_unverified_emtree_is_excluded (packaged_cd3a7c35a12f7926.RenderTests.test_unverified_emtree_is_excluded) ... ok
+test_both_generation_and_review_prompts_required (test_phd_write_contrast.ContrastContractTests.test_both_generation_and_review_prompts_required) ... ok
+test_compact_package_preserves_reference_and_fixture_data (test_phd_write_contrast.ContrastContractTests.test_compact_package_preserves_reference_and_fixture_data) ... ok
+test_diagnosis_and_action_are_not_interchangeable (test_phd_write_contrast.ContrastContractTests.test_diagnosis_and_action_are_not_interchangeable) ... ok
+test_malformed_expectation_is_reported (test_phd_write_contrast.ContrastContractTests.test_malformed_expectation_is_reported) ... ok
+test_missing_and_duplicate_cases_fail (test_phd_write_contrast.ContrastContractTests.test_missing_and_duplicate_cases_fail) ... ok
+test_paired_contracts_valid (test_phd_write_contrast.ContrastContractTests.test_paired_contracts_valid) ... ok
+test_preservation_control_cannot_expect_deletion (test_phd_write_contrast.ContrastContractTests.test_preservation_control_cannot_expect_deletion) ... ok
+test_synthetic_inputs_and_all_dimensions_required (test_phd_write_contrast.ContrastContractTests.test_synthetic_inputs_and_all_dimensions_required) ... ok
+test_tuned_fixtures_are_not_labelled_holdout (test_phd_write_contrast.ContrastContractTests.test_tuned_fixtures_are_not_labelled_holdout) ... ok
+test_duplicate_ids_fail (test_phd_write_merged_rules.MergedRuleContractTests.test_duplicate_ids_fail) ... ok
+test_empty_prompts_fail (test_phd_write_merged_rules.MergedRuleContractTests.test_empty_prompts_fail) ... ok
+test_holdout_or_executed_label_fails (test_phd_write_merged_rules.MergedRuleContractTests.test_holdout_or_executed_label_fails) ... ok
+test_missing_dont_contract_fails (test_phd_write_merged_rules.MergedRuleContractTests.test_missing_dont_contract_fails) ... ok
+test_unknown_rule_or_group_fails (test_phd_write_merged_rules.MergedRuleContractTests.test_unknown_rule_or_group_fails) ... ok
+test_valid_set_passes (test_phd_write_merged_rules.MergedRuleContractTests.test_valid_set_passes) ... ok
+test_bad_schema_fails (test_phd_write_necessity.NecessityContractTests.test_bad_schema_fails) ... ok
+test_compact_package_preserves_gate_and_contracts (test_phd_write_necessity.NecessityContractTests.test_compact_package_preserves_gate_and_contracts) ... ok
+test_contracts_valid (test_phd_write_necessity.NecessityContractTests.test_contracts_valid) ... ok
+test_missing_and_duplicate_fail (test_phd_write_necessity.NecessityContractTests.test_missing_and_duplicate_fail) ... ok
+test_pair_and_turn_inputs_required (test_phd_write_necessity.NecessityContractTests.test_pair_and_turn_inputs_required) ... ok
+test_duplicate_ids_fail (test_phd_write_plain_claim.PlainClaimContractTests.test_duplicate_ids_fail) ... ok
+test_empty_prompts_fail (test_phd_write_plain_claim.PlainClaimContractTests.test_empty_prompts_fail) ... ok
+test_holdout_label_fails (test_phd_write_plain_claim.PlainClaimContractTests.test_holdout_label_fails) ... ok
+test_missing_category_coverage_fails (test_phd_write_plain_claim.PlainClaimContractTests.test_missing_category_coverage_fails) ... ok
+test_missing_collocation_coverage_fails (test_phd_write_plain_claim.PlainClaimContractTests.test_missing_collocation_coverage_fails) ... ok
+test_missing_hard_marker_coverage_fails (test_phd_write_plain_claim.PlainClaimContractTests.test_missing_hard_marker_coverage_fails) ... ok
+test_preserve_cannot_expect_delete (test_phd_write_plain_claim.PlainClaimContractTests.test_preserve_cannot_expect_delete) ... ok
+test_valid_set_passes (test_phd_write_plain_claim.PlainClaimContractTests.test_valid_set_passes) ... ok
+test_external_reference_cannot_be_only_applied_evidence (test_research_learning.ResearchLearningTests.test_external_reference_cannot_be_only_applied_evidence) ... ok
+test_incremental_scan_reuses_unchanged_files (test_research_learning.ResearchLearningTests.test_incremental_scan_reuses_unchanged_files) ... ok
+test_landscape_discovers_candidates_without_content (test_research_learning.ResearchLearningTests.test_landscape_discovers_candidates_without_content) ... ok
+test_malformed_pdf_does_not_stop_other_files (test_research_learning.ResearchLearningTests.test_malformed_pdf_does_not_stop_other_files) ... ok
+test_nested_library_folder_is_scanned (test_research_learning.ResearchLearningTests.test_nested_library_folder_is_scanned) ... ok
+test_profile_template_matches_schema (test_research_learning.ResearchLearningTests.test_profile_template_matches_schema) ... ok
+test_rejects_filesystem_root (test_research_learning.ResearchLearningTests.test_rejects_filesystem_root) ... ok
+test_scan_query_and_sensitive_exclusion (test_research_learning.ResearchLearningTests.test_scan_query_and_sensitive_exclusion) ... ok
+test_human_confirmation_requires_human_identifier (test_research_passport.ResearchPassportCliTests.test_human_confirmation_requires_human_identifier) ... ok
+test_material_hash_and_supersedes_link (test_research_passport.ResearchPassportCliTests.test_material_hash_and_supersedes_link) ... ok
+test_material_registration_and_missing_handoff_material (test_research_passport.ResearchPassportCliTests.test_material_registration_and_missing_handoff_material) ... ok
+test_record_credential_and_detect_changed_content (test_research_passport.ResearchPassportCliTests.test_record_credential_and_detect_changed_content) ... ok
+test_handoff_scenarios_remain_unexecuted_contracts (test_research_task_handoff.MaterialHandoffTests.test_handoff_scenarios_remain_unexecuted_contracts) ... ok
+test_save_source_preserves_bytes_and_does_not_accept_advice (test_research_task_handoff.MaterialHandoffTests.test_save_source_preserves_bytes_and_does_not_accept_advice) ... ok
+test_confirmation_and_stale_document (test_revision_delete.ExplicitDeleteTests.test_confirmation_and_stale_document) ... ok
+test_delete_rejects_replacement_field (test_revision_delete.ExplicitDeleteTests.test_delete_rejects_replacement_field) ... ok
+test_empty_replace_is_not_delete (test_revision_delete.ExplicitDeleteTests.test_empty_replace_is_not_delete) ... ok
+test_first_block_delete_preserves_frontmatter (test_revision_delete.ExplicitDeleteTests.test_first_block_delete_preserves_frontmatter) ... ok
+test_heading_and_delete_all_rejected_even_with_large_flag (test_revision_delete.ExplicitDeleteTests.test_heading_and_delete_all_rejected_even_with_large_flag) ... ok
+test_invalid_second_operation_blocks_whole_batch (test_revision_delete.ExplicitDeleteTests.test_invalid_second_operation_blocks_whole_batch) ... ok
+test_large_delete_needs_flag (test_revision_delete.ExplicitDeleteTests.test_large_delete_needs_flag) ... ok
+test_last_and_adjacent_deletions (test_revision_delete.ExplicitDeleteTests.test_last_and_adjacent_deletions) ... ok
+test_malformed_operation_does_not_write (test_revision_delete.ExplicitDeleteTests.test_malformed_operation_does_not_write) ... ok
+test_middle_delete_preserves_every_other_byte (test_revision_delete.ExplicitDeleteTests.test_middle_delete_preserves_every_other_byte) ... ok
+test_mixed_replace_delete_and_reanchor (test_revision_delete.ExplicitDeleteTests.test_mixed_replace_delete_and_reanchor) ... ok
+test_setext_heading_with_crlf_is_protected (test_revision_delete.ExplicitDeleteTests.test_setext_heading_with_crlf_is_protected) ... ok
+test_stale_hash_and_duplicate_and_bad_id (test_revision_delete.ExplicitDeleteTests.test_stale_hash_and_duplicate_and_bad_id) ... ok
+test_v1_rejects_delete (test_revision_delete.ExplicitDeleteTests.test_v1_rejects_delete) ... ok
+test_one_of_five_blocks_and_stale_hash (test_revision_patch.RevisionPatchCliTests.test_one_of_five_blocks_and_stale_hash) ... ok
+test_code_syntax_error_fails (test_skill_contracts.SkillContractsTests.test_code_syntax_error_fails) ... ok
+test_duplicate_atom_id_is_detected (test_skill_contracts.SkillContractsTests.test_duplicate_atom_id_is_detected) ... ok
+test_duplicate_frontmatter_fails (test_skill_contracts.SkillContractsTests.test_duplicate_frontmatter_fails) ... ok
+test_malformed_contract_not_counted_as_coverage (test_skill_contracts.SkillContractsTests.test_malformed_contract_not_counted_as_coverage) ... ok
+test_missing_contract_fails_closed (test_skill_contracts.SkillContractsTests.test_missing_contract_fails_closed) ... ok
+test_missing_declared_resource_is_detected (test_skill_contracts.SkillContractsTests.test_missing_declared_resource_is_detected) ... ok
+test_nonfinite_json_fails (test_skill_contracts.SkillContractsTests.test_nonfinite_json_fails) ... ok
+test_orphan_axiom_reference_is_detected (test_skill_contracts.SkillContractsTests.test_orphan_axiom_reference_is_detected) ... ok
+test_overflow_and_ambiguous_json_fail (test_skill_contracts.SkillContractsTests.test_overflow_and_ambiguous_json_fail) ... ok
+test_valid_fixture_passes (test_skill_contracts.SkillContractsTests.test_valid_fixture_passes) ... ok
+test_empty_term_list_fails_closed (test_skillhub_privacy.PrivacyTermsFileTests.test_empty_term_list_fails_closed) ... ok
+test_listed_term_is_rejected_in_skill_source (test_skillhub_privacy.PrivacyTermsFileTests.test_listed_term_is_rejected_in_skill_source) ... ok
+test_skills_only_term_is_not_applied_to_public_files (test_skillhub_privacy.PrivacyTermsFileTests.test_skills_only_term_is_not_applied_to_public_files) ... ok
+test_unprefixed_term_is_rejected_in_public_files (test_skillhub_privacy.PrivacyTermsFileTests.test_unprefixed_term_is_rejected_in_public_files) ... ok
+test_without_variable_only_generic_rules_run (test_skillhub_privacy.PrivacyTermsFileTests.test_without_variable_only_generic_rules_run) ... ok
+test_local_runtime_and_visibility_labels_are_not_redacted (test_skillhub_privacy.SkillHubPrivacyTests.test_local_runtime_and_visibility_labels_are_not_redacted) ... ok
+test_privacy_check_uses_skillhub_source_validation (test_skillhub_privacy.SkillHubPrivacyTests.test_privacy_check_uses_skillhub_source_validation) ... ok
+test_private_provenance_not_ordinary_local_terms_is_rejected (test_skillhub_privacy.SkillHubPrivacyTests.test_private_provenance_not_ordinary_local_terms_is_rejected) ... ok
+test_private_source_field_still_uses_public_provenance_label (test_skillhub_privacy.SkillHubPrivacyTests.test_private_source_field_still_uses_public_provenance_label) ... ok
+test_private_user_paths_are_still_rejected (test_skillhub_privacy.SkillHubPrivacyTests.test_private_user_paths_are_still_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 356 tests in 3.560s
+
+OK

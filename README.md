@@ -24,7 +24,7 @@
 
 ---
 
-RW Research Skill 由 Roland Wayne 创建。当前版本：`v0.15.3`。对外提供 4 个入口，内部保留 22 个科研 Skill。当前包含 632 条知识原子、218 条公理、179 个案例和反例，以及 319 条行为合同。
+RW Research Skill 由 Roland Wayne 创建。当前版本：`v0.15.3`。共包含 22 个科研 Skill，其中 4 个为对外入口，18 个为内部模块。当前包含 674 条知识原子、225 条公理、192 个案例和反例，以及 340 条行为合同。
 
 适用于手上有研究想法、论文、数据、研究方案、章节草稿或审稿意见，需要判断下一步的人。你可以直接提交材料，也可以只说现在卡在哪里。系统会选择一个主 Skill，每次处理当前一步。
 
@@ -59,7 +59,7 @@ $rw-research-router 新手入门
 请用 rw-research-router 带我新手入门。
 ```
 
-新手入口不会先展示全部 Skill。有可读项目或指定文件夹时，它会先进入 `rw-research-learning`，扫描你已经写过、解释过和应用过的内容，再选择学习起点和后续主 Skill。
+新手入口不会先展示全部 Skill。材料和目标已明确时，直接选择对应主流程处理；尚未明确时，只补问当前缺少的信息，已提供的内容不重复询问。需要从既有资料判断学习起点时，才进入 `rw-research-learning`，在允许的范围内扫描已有积累；有可读项目或文件夹本身不触发扫描。
 
 你也可以直接指定资料夹：
 
@@ -112,7 +112,7 @@ npx -y skills add ozrwayne/rw-research-skill -g --skill rw-claim-audit
 npx -y skills add ozrwayne/rw-research-skill -g --all
 ```
 
-其余 17 个 Skill 标记为内部模块，不出现在默认安装清单中。需要兼容旧调用或检查内部模块时，显式开启内部安装：
+其余 18 个 Skill 标记为内部模块，不出现在默认安装清单中。需要兼容旧调用或检查内部模块时，显式开启内部安装：
 
 ```bash
 INSTALL_INTERNAL_SKILLS=1 npx -y skills add ozrwayne/rw-research-skill -g --all
@@ -156,7 +156,7 @@ $rw-phd-write 根据现有证据处理这份论文写作、修改或投稿任务
 | `rw-research-referee` | 综述方法、研究设计、研究材料、统计报告和结论审查 |
 | `rw-phd-write` | 科研写作、作者语气、局部修订、审稿回复和投稿材料 |
 
-22 个内部 Skill 仍可按原名称直接调用，用于兼容已有流程。对外入口和内部归属由 [`manifest.json`](manifest.json) 统一维护。完整前后关系见 [Skill 关系图](docs/skill-link-map.md)。
+全部 22 个 Skill 仍可按原名称直接调用，用于兼容已有流程。对外入口和内部归属由 [`manifest.json`](manifest.json) 统一维护。完整前后关系见 [Skill 关系图](docs/skill-link-map.md)。
 
 依赖不可用、材料不足或上游产物变化时，处理规则见 [degradation registry](docs/degradation-registry.json)。它记录状态、替代动作、禁止行为、用户提示、责任 Skill 和对应测试。4 个入口的合成场景见 [degradation scenarios](docs/degradation-scenarios.json)。
 
@@ -178,10 +178,10 @@ $rw-phd-write 根据现有证据处理这份论文写作、修改或投稿任务
 
 公开包当前包含：
 
-- 632 条结构化知识原子。
-- 218 条运行公理。
-- 179 个案例和反例。
-- 319 条行为合同。
+- 674 条结构化知识原子。
+- 225 条运行公理。
+- 192 个案例和反例。
+- 340 条行为合同。
 - 21 个独立运行静态自检脚本。
 
 行为合同保存提示词、应做事项、不应做事项和下一步，用于后续模型评测。静态自检只检查文件、结构、数量和独立运行约束，不代表模型已经执行全部行为合同，也不证明真实任务提效。
@@ -333,7 +333,7 @@ v0.8.0 增加真实文档审阅入口。默认使用本机已登录的 Codex 和
 dist/rw-research-skill-0.15.3.zip
 ```
 
-本地、Pull Request、main 分支和 GitHub Release 共用 [`ci/manifest.json`](ci/manifest.json)。构建过程检查版本、4 个对外入口、22 个内部 Skill、降级注册表、公开边界、确定性测试和 2 种发行包。
+本地、Pull Request、main 分支和 GitHub Release 共用 [`ci/manifest.json`](ci/manifest.json)。构建过程检查版本、共计 22 个 Skill（4 个对外入口、18 个内部模块）、降级注册表、公开边界、确定性测试和 2 种发行包。
 
 ## License
 

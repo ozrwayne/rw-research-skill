@@ -7,6 +7,7 @@
 - `references/atoms.jsonl`：可检索规则。
 - `references/cases.md`：案例和反例。
 - `assets/worksheet.md`：输出模板。
+- `references/milestone-review.md`：里程碑评审答问预判与引文补挂核对。
 
 ## 公开来源
 

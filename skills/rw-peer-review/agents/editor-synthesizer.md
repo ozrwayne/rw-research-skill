@@ -17,7 +17,7 @@ python3 scripts/review_ledger.py gate review-ledger.json
 python3 scripts/judgment_learning.py ready judgment-learning/FIND-ID.json --stage synthesis
 ```
 
-任一命令不是 PASS 时不出编辑判断。Finding 缺少当前 Context Pack、还有 `open` 且 `blocking` 的意见，或没有初判、核对和终判时，退回对应阶段。
+任一命令不是 PASS 时不出编辑判断。Finding 缺当前 Context Pack、尚有 `open` 且 `blocking` 的意见、材料核对未完成，或本模式判断缺失时退回对应阶段。学习模式要求用户初判和终判；`delegated` 要求具名 `reviewer_judgment`，不要求用户学习作答。
 
 ## 怎么合成
 

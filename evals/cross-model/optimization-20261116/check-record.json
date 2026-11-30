@@ -1,0 +1,34 @@
+{
+  "evidence_type": "actual_local_commands_on_synthetic_fixtures",
+  "commands": [
+    {
+      "command": "../.venv/bin/python scripts/check_repository.py",
+      "exit_code": 0,
+      "output": "structural-check.log"
+    },
+    {
+      "command": "../.venv/bin/python scripts/run_deterministic_tests.py",
+      "exit_code": 0,
+      "tests": 356,
+      "output": "deterministic-check.log"
+    }
+  ],
+  "runtime": {
+    "python": "3.12.16",
+    "PyMuPDF": "1.27.1",
+    "Pillow": "12.2.0"
+  },
+  "first_attempt": {
+    "structural_exit": 1,
+    "structural_reason": "obsolete README intro wording assertion",
+    "deterministic_exit": 1,
+    "deterministic_reason": "unconfigured python3.12 lacked fitz; 138 collected, packaged suite import error"
+  },
+  "correction": "Removed obsolete intro wording coupling; used existing project test venv, no dependency installation",
+  "deterministic_log_redaction": {
+    "kind": "temporary_directory_paths_only",
+    "raw_sha256": "98c4c22f8dfd1e897fce15a9e3395dda8b5673d3682685dda4003a1fc7ef5ae6",
+    "public_sha256": "89a9e54142c5493704cbe064c8b8ba74abeca9c4d64044e0675db42f81a589c0"
+  },
+  "external_papers_tested": false
+}

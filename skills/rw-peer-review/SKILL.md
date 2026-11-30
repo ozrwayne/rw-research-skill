@@ -14,8 +14,8 @@ description: |
 
 ## 启动
 
-1. 读取 `references/schema.md` 和 `references/evidence-credentials.md`；需要形成或复核判断时读 `references/judgment-learning.md` 和 `references/judgment-learning-schema.md`；用户没有审稿经验时再读 `references/novice-review.md`；进入辩论或复审前读 `references/loop.md`。
-2. 确认期刊、稿件版本和稿件位置。
+1. 读取 `references/schema.md`、`references/evidence-credentials.md`、`references/judgment-learning.md` 和 `references/judgment-learning-schema.md`。用户委托完成评审时用 `delegated`；明确要求学习审稿时用学习模式，初学者再读 `references/novice-review.md`。不从用户经验少推断其要求上课。
+2. 确认期刊、稿件版本、稿件位置、授权模型与调用上限。按 `references/loop.md` 在首轮前记录通过条件和 `max_rounds`；未指定时提议最多 2 轮，纳入当次授权后执行。模型调用额度与轮数分别计数。
 3. 初始化 `review-ledger.json` 和 `evidence-credentials.json`。
 4. 登记 Agent、根来源、文件 hash 和预期页面／章节／图表，再开始读全文。
 5. 每个 Agent 读 `agents/` 下自己那一份定义。
@@ -32,17 +32,17 @@ description: |
 | 唱反调 | `agents/adversary-reviewer.md` | 只攻击不打分，写最强拒稿论证并接受辩论 |
 | 综合 | `agents/editor-synthesizer.md` | 只引用已登记意见，出编辑判断，复审改稿 |
 
-方法和领域两个 Agent 互补，互相看不到对方的报告。
+独立初审时，方法和领域 Agent 只读各自任务书、共同原始来源及必要证据包，不读对方报告、公共意见台账或辩论记录。各自报告提交并冻结后，才由获准的复审／综合角色读取意见。共享目录只用于存储，不构成读全目录的授权。
 
 ## 评审目录
 
-一次评审一个目录，两套模型都从这里读写：
+一次评审一个目录，各角色只读写其当次任务书允许的文件：
 
 ```text
 review-ledger.json          台账
 evidence-credentials.json  全部已发现的分层证据凭据、依赖和状态
 context-packs/FIND-ID.json 一条 Finding 的最小完整证据包
-judgment-learning/FIND-ID.json  一条 Finding 的内部判断学习记录
+judgment-learning/FIND-ID.json  一条 Finding 的内部判断记录（委托或学习模式）
 agents/*-precommit.md        各 Agent 在读全文前写下的判定标准
 agents/*-report.md           各 Agent 报告
 agents/adversary-attack.md   唱反调的攻击段
@@ -51,24 +51,24 @@ memory/adversary-memory.md  跨轮次的怀疑记录
 debate/round-N.md           每轮辩论原始记录
 ```
 
-一方写的稿子由另一方审：Claude 写的交 Codex 审，反过来一样。两边都进这个目录读文件，不靠转述。多轮规则见 `references/loop.md`。
+修改与复核按当次获准的模型和角色分配，不绑定供应商。优先由未参与修改的新会话复核；只有单模型时可在获准范围自检，标注未取得独立模型复核，不虚构其他 Agent。多轮规则见 `references/loop.md`。
 
 ## 工作阶段
 
 1. 由期刊定领域和评审标准。前期只读摘要和关键词生成 Agent 身份，不先读全文。
-2. 配置固定：两个打分 Agent（方法、领域）、一个唱反调 Agent、一个综合 Agent。两个打分 Agent 互补，互相看不到对方意见。
+2. 按当次授权配置方法、领域、唱反调和综合角色，不把四种职责自动换成四次模型调用。双评审会话独立出报告后再汇总；仅单模型时串行检查这些角度，明确是单模型自检。不得为满足角色表擅自增加调用。
 3. 定完身份先写下每个 Agent 要查什么、什么算不过，再放全文进来。看完想改标准，先声明改哪一条和为什么。
 4. 全文、Supplement、Protocol 和 Author response 分别建立根来源凭据；页、章节、段落、图表、标题、图例、脚注、方法定义和结果建立子凭据。脚本管理层级、依赖、状态和 hash，不把全部凭据发送给模型。
 5. 三个角度按顺序问：值不值、真不真、说的范围和证的范围差多少。
 6. 每个角度问出来的东西必须落成一条 Finding。形成 Finding 前，从目标凭据计算必要依赖闭包，加入父节点和相邻文字，生成 Paper Context Pack。落不成条目的感想不进报告。
-7. 用户没有经验时，先用一个合成基线题判断卡点，再用另一个合成 worked example 示范。两者都不能使用当前稿件。之后进入当前 Finding 的引导审稿卡。
-8. 机器只读取当前 Context Pack，整理问题、证据位置、研究对象、目标效应和未知项。用户再写初判、依据、信心和不确定性。机器不能先给最终判断。
+7. 仅在用户明确要求学习审稿时运行教学分支。初学者先做合成基线题和另一条 worked example，两者不能使用当前稿件；再进入当前 Finding 引导卡。委托模式跳过教学，不跳过证据检查。
+8. 读取当前 Context Pack，整理问题、证据位置、研究对象、目标效应和未知项。学习模式等待用户初判；委托模式由获准评审者直接判断，不代填用户初判。
 9. 针对该 Finding 记录最强质疑和当前材料中的最强回应，再分别核对正文、补充材料、作者解释、统计原则和研究对象／estimand。
-10. 用户写终判、处置、依据、剩余不确定性和改变判断的证据。完整记录写入 `judgment-learning/FIND-ID.json`，不塞进 Review Ledger。
+10. 学习模式由用户写终判；委托模式写 `reviewer_judgment`，包含真实评审者 ID、判断、处置、依据及不确定性。完整记录写入 `judgment-learning/FIND-ID.json`。委托模式的用户判断字段保持空白，不伪称用户已确认。
 11. 唱反调只攻击不打分。辩倒的意见转 `withdrawn`，没辩倒的意见留在台账里拦路。
 12. 综合 Agent 只引用已登记的 Finding，逐条给编辑判断，不自己新增意见。判断旁车或证据上下文检查未通过时不生成判断信。
 13. 稿件按类型套 CONSORT、STROBE 或 PRISMA 对应那一份，缺项记成 Finding。
-14. 对外报告清除初判、改判、Agent 分歧、模型信息、凭据 hash 和迁移记录。交付后再做相邻案例迁移检查。
+14. 对外报告清除初判、改判、Agent 分歧、模型信息、凭据 hash 和迁移记录。学习模式交付后再做相邻案例迁移检查；委托模式不要求学习测验。
 15. `ready` 只检查本次审稿能否进入综合或交付。`mastery` 按预先声明的课程、期刊或导师标准检查 7 项报告质量和独立案例，不把完成报告写成已经掌握。
 
 ## 拒稿演练
@@ -77,7 +77,7 @@ debate/round-N.md           每轮辩论原始记录
 
 1. 攻击：一个不带上下文的会话按 `agents/adversary-reviewer.md` 写两百字最狠的拒稿理由，只许一个论证。
 2. 裁决：另开一个干净会话，拿到攻击段和稿件，逐点判现有文本已回应、部分回应还是没有回应。裁决方不读攻击方的思路，也不读之前几轮的修改记录。
-3. 两个会话尽量分属两套模型：Claude 写的稿由 Codex 攻击，反过来一样。
+3. 攻击与裁决采用当次批准的模型及调用上限，优先使用未参与写作的新会话；独立模型不可用或未授权时，如实标为单模型检查，不强制指定供应商或新增调用。
 4. 没有回应的点落成 Finding 进台账，按普通意见走辩论和处置。
 
 改到高分的稿子仍然可能在这一步被挖出问题，因为平衡的意见清单不会押注最致命的那一条。
@@ -86,7 +86,7 @@ debate/round-N.md           每轮辩论原始记录
 
 ```bash
 python3 scripts/review_ledger.py init review-ledger.json --review-id RVW-001 --manuscript-id MS-001 --title "Manuscript title" --journal "BMJ Open" --pointer "path:manuscript.pdf"
-python3 scripts/review_ledger.py add-reviewer review-ledger.json --id agent:METHOD --role method --model-family claude
+python3 scripts/review_ledger.py add-reviewer review-ledger.json --id agent:METHOD --role method --model-family ACTUAL_MODEL_FAMILY
 python3 scripts/review_ledger.py add-source review-ledger.json --id SRC-001 --type manuscript --title "Manuscript v1" --pointer "path:manuscript.pdf"
 python3 scripts/evidence_credentials.py init evidence-credentials.json --review-id RVW-001
 # 批量方式：准备完整依赖数组后一次导入。使用后跳过下面的逐张添加命令。
@@ -114,7 +114,7 @@ python3 scripts/review_ledger.py gate review-ledger.json
 python3 scripts/evidence_credentials.py validate evidence-credentials.json
 python3 scripts/evidence_credentials.py validate-pack evidence-credentials.json --pack context-packs/FIND-001.json
 python3 scripts/evidence_credentials.py validate-ledger evidence-credentials.json --ledger review-ledger.json --pack-dir context-packs
-python3 scripts/judgment_learning.py init judgment-learning/FIND-001.json --review-id RVW-001 --finding-id FIND-001
+python3 scripts/judgment_learning.py init judgment-learning/FIND-001.json --review-id RVW-001 --finding-id FIND-001 --mode delegated
 python3 scripts/judgment_learning.py validate judgment-learning/FIND-001.json
 python3 scripts/judgment_learning.py summary judgment-learning/FIND-001.json
 python3 scripts/judgment_learning.py ready judgment-learning/FIND-001.json --stage synthesis
@@ -148,8 +148,8 @@ Evidence Credential 脚本同样使用 PASS／REVIEW／BLOCK。它的 PASS 只�
 - 统计结果分开记录显著性分类、估计值、不确定性、效应方向和结论变化。整体交互、简单效应、方向一致和亚组同质性不能互相替代。
 - 敏感性分析要核对研究对象、目标效应、分析样本和假设是否仍对齐。方向一致不自动表示偏倚已消除。
 - 多个 Agent 给出相同意见只表示问题被重复提出，不写成独立验证。
-- 默认使用完整判断流程。只有预先声明的课程、期刊或导师标准允许，并且近期同类独立案例达到该标准时，才使用 `abbreviated`。任务类型变化时回到 `full`。
-- 第一次审稿或不能说明“结论—证据—问题—影响”时使用 `guided`。先做基线题和 worked example，再审当前材料。
+- 默认委托模式使用 `delegated`，记录评审者判断并保留证据、处置和交付检查。用户明确要求训练判断时，才使用 `guided`、`full` 或 `abbreviated`；模式切换不得追溯改写谁作出的判断。
+- 学习模式中，第一次审稿或不能说明“结论—证据—问题—影响”时使用 `guided`。只有预先声明的评定标准允许且已有同类独立案例达到标准时才使用 `abbreviated`；新任务类型回到 `full` 或 `guided`。
 - 正确审稿的最低标准是：意见可定位、证据连接可解释、问题类型分清、严重程度相称、修改建议可执行、材料不足时不猜。
 - 掌握只适用于已经练过的研究设计和问题类型。首次处理新的设计、统计模型或测量问题时回到 `guided`。
 - 判断学习旁车是内部记录。Reviewer report 和 editor decision 不带初判、改判过程、Agent 分歧、模型信息、内部路径、hash 或迁移记录。
@@ -194,7 +194,7 @@ Evidence Credential 脚本同样使用 PASS／REVIEW／BLOCK。它的 PASS 只�
 - 意见找不到稿件位置或原文时，不写进台账。
 - 还有 `open` 且 `blocking` 的意见时，不进入综合和交付阶段。
 - 撤回意见时拿不出说服它的来源，保持原状态。
-- 需要判断的 Finding 没有用户初判、核对结果或用户终判时，不进入综合。
+- 学习模式缺用户初判或终判，或委托模式缺具名评审者判断时，不进入综合；两种模式均须完成材料核对、有效 Context Pack 和处置检查。
 - 正文、补充材料、作者解释、统计原则或研究对象／estimand 仍为 `not_verified` 时，不生成确定处置。
 - `response_is_sufficient=yes` 但 `body_still_needs_reporting=yes` 时，不把 Finding 标为 `answered` 或 `withdrawn`。
 - 对外交付物未通过内部字段清理检查时，不交付。

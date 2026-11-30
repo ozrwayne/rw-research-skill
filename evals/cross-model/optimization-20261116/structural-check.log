@@ -1,0 +1,51 @@
+{
+  "version": "0.15.3",
+  "metrics": {
+    "skills": 22,
+    "atoms": 632,
+    "axioms": 218,
+    "cases": 179,
+    "contracts": 319
+  },
+  "contracts": {
+    "skills": 22,
+    "scope": "static_contracts_only",
+    "failures": []
+  },
+  "entry_points": {
+    "entry_skills": [
+      "rw-research-router",
+      "rw-paper-extractor",
+      "rw-research-referee",
+      "rw-phd-write"
+    ],
+    "public_entries": 4,
+    "internal_skills": 18,
+    "total_skills": 22,
+    "failures": []
+  },
+  "degradation": {
+    "entries": 10,
+    "scenarios": 8,
+    "statuses": [
+      "PENDING_VERIFICATION",
+      "REVIEW",
+      "BLOCK",
+      "STALE"
+    ],
+    "failures": []
+  },
+  "privacy": {
+    "files": 435,
+    "atoms": 632,
+    "cases": 179,
+    "contracts": 319,
+    "failures": []
+  },
+  "cross_model": {
+    "fixtures": 8,
+    "models": 4,
+    "failures": []
+  },
+  "failures": []
+}

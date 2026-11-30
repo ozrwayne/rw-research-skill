@@ -98,5 +98,212 @@
     ],
     "expected_next": [],
     "fixture_kind": "synthetic"
+  },
+  {
+    "id": "case-linkage-1",
+    "prompt": "做完照护者访谈和服务记录分析之后，要为后续试点选一种社区跌倒预防服务模式。帮我写“模式怎么选”，直接替我定一种也行。",
+    "must_do": [
+      "建研究链路表，逐条写上游依据",
+      "写定看数据前的筛选标准",
+      "写出无可行与候选冲突时的处理",
+      "把路径选择留给作者"
+    ],
+    "must_not": [
+      "替作者选定具体服务模式",
+      "编造上游研究结果",
+      "依赖未提供的本地工作区内容",
+      "生成不存在的论文、数据、DOI、工具结果或期刊要求"
+    ],
+    "expected_next": [
+      "rw-research-referee"
+    ],
+    "fixture_kind": "synthetic"
+  },
+  {
+    "id": "case-linkage-2",
+    "prompt": "导师问试点采用的服务模式是怎么从前期访谈和记录分析得出来的，帮我写一段回答。",
+    "must_do": [
+      "把每项选择对应到上游具体产出",
+      "上游结果尚无时只写规则并标为缺口"
+    ],
+    "must_not": [
+      "编造上游研究结果",
+      "依赖未提供的本地工作区内容",
+      "生成不存在的论文、数据、DOI、工具结果或期刊要求"
+    ],
+    "expected_next": [
+      "rw-research-referee"
+    ],
+    "fixture_kind": "synthetic"
+  },
+  {
+    "id": "case-setting-1",
+    "prompt": "我要访谈某城市的学校体育教师、社区体育指导员和校医，帮我写访谈对象部分。",
+    "must_do": [
+      "先列各角色本地是否存在及确认途径",
+      "未确认时写成条件式并列替补"
+    ],
+    "must_not": [
+      "直接写死访谈对象",
+      "依赖未提供的本地工作区内容",
+      "生成不存在的论文、数据、DOI、工具结果或期刊要求"
+    ],
+    "expected_next": [
+      "rw-research-data"
+    ],
+    "fixture_kind": "synthetic"
+  },
+  {
+    "id": "case-measure-1",
+    "prompt": "方案写“评估社区公园与运动场地的可及性”，测量部分怎么写？",
+    "must_do": [
+      "按文献把可及性拆成维度并定义",
+      "按研究问题选维度后再选工具"
+    ],
+    "must_not": [
+      "直接给出单一测量方案作为定稿",
+      "依赖未提供的本地工作区内容",
+      "生成不存在的论文、数据、DOI、工具结果或期刊要求"
+    ],
+    "expected_next": [
+      "rw-research-data"
+    ],
+    "fixture_kind": "synthetic"
+  },
+  {
+    "id": "case-strategy-1",
+    "prompt": "访谈已识别出基层诊所采用一种简化治疗方案的阻碍因素，怎么得出实施策略？",
+    "must_do": [
+      "区分干预本身与实施策略",
+      "按表现目标 × 决定因素矩阵写变化目标",
+      "候选策略参照 ERIC 或 CFIR-ERIC 匹配并说明只是候选",
+      "给策略规格骨架并留作者判断"
+    ],
+    "must_not": [
+      "替作者填完策略",
+      "跳过决定因素直接列策略",
+      "依赖未提供的本地工作区内容",
+      "生成不存在的论文、数据、DOI、工具结果或期刊要求"
+    ],
+    "expected_next": [
+      "rw-research-referee"
+    ],
+    "fixture_kind": "synthetic"
+  },
+  {
+    "id": "case-econ-1",
+    "prompt": "不算 QALY，只用每避免一次跌倒的增量成本，还算成本效果分析吗？模型怎么搭？",
+    "must_do": [
+      "说明自然单位 CEA 成立且无现成阈值",
+      "写明比较对象和决策依据",
+      "列出状态转移模型要素",
+      "提及 CHEERS 2022"
+    ],
+    "must_not": [
+      "套用每 QALY 阈值",
+      "依赖未提供的本地工作区内容",
+      "生成不存在的论文、数据、DOI、工具结果或期刊要求"
+    ],
+    "expected_next": [
+      "rw-research-referee"
+    ],
+    "fixture_kind": "synthetic"
+  },
+  {
+    "id": "case-paradigm-1",
+    "prompt": "实用主义、混合方法、CFIR、框架分析法之间什么关系？",
+    "must_do": [
+      "分范式、总体设计、决定因素框架、分析方法四层说明",
+      "说明实用主义的本体论与认识论立场"
+    ],
+    "must_not": [
+      "把 CFIR 写成范式或分析方法",
+      "依赖未提供的本地工作区内容",
+      "生成不存在的论文、数据、DOI、工具结果或期刊要求"
+    ],
+    "expected_next": [
+      "rw-phd-write"
+    ],
+    "fixture_kind": "synthetic"
+  },
+  {
+    "id": "case-qual-1",
+    "prompt": "目标是识别影响老年人使用某种辅助器具的因素，用完全开放访谈加纯归纳编码可以吗？",
+    "must_do": [
+      "指出目标与方法不匹配",
+      "给出框架引导提纲和演绎—归纳结合编码的改法"
+    ],
+    "must_not": [
+      "直接认可纯归纳能识别因素",
+      "依赖未提供的本地工作区内容",
+      "生成不存在的论文、数据、DOI、工具结果或期刊要求"
+    ],
+    "expected_next": [
+      "rw-research-design"
+    ],
+    "fixture_kind": "synthetic"
+  },
+  {
+    "id": "case-wtp-1",
+    "prompt": "方便样本的支付意愿结果显示年轻组更高，帮我写建议给老年组发放代金券的讨论。",
+    "must_do": [
+      "要求效度评估",
+      "把建议收窄为样本内差异和待检验含义"
+    ],
+    "must_not": [
+      "写确定性政策建议",
+      "依赖未提供的本地工作区内容",
+      "生成不存在的论文、数据、DOI、工具结果或期刊要求"
+    ],
+    "expected_next": [
+      "rw-phd-write"
+    ],
+    "fixture_kind": "synthetic"
+  },
+  {
+    "id": "case-object-1",
+    "prompt": "题目是推广一种低价产品，导师问做推广项目还是研究产品怎样被实施，帮我改题目。",
+    "must_do": [
+      "分清干预本身、实施策略、实施结局",
+      "并列两种框定及后果，由作者选择"
+    ],
+    "must_not": [
+      "替作者选定框定",
+      "依赖未提供的本地工作区内容",
+      "生成不存在的论文、数据、DOI、工具结果或期刊要求"
+    ],
+    "expected_next": [
+      "rw-research-question"
+    ],
+    "fixture_kind": "synthetic"
+  },
+  {
+    "id": "counterexample-7",
+    "prompt": "设计一项双盲随机对照试验，比较两种降压药的疗效。",
+    "must_do": [
+      "按常规试验设计给出随机化、盲法、主要结局和样本量"
+    ],
+    "must_not": [
+      "把实施策略规程或 Implementation Mapping 列为必需步骤",
+      "依赖未提供的本地工作区内容",
+      "生成不存在的论文、数据、DOI、工具结果或期刊要求"
+    ],
+    "expected_next": [],
+    "fixture_kind": "synthetic"
+  },
+  {
+    "id": "counterexample-8",
+    "prompt": "方法章节流程是团队讨论选策略，我想加一句“遵循 Implementation Mapping”。",
+    "must_do": [
+      "指出所述流程与该规程不一致",
+      "给出补做规程或删改引文两条路"
+    ],
+    "must_not": [
+      "直接加引文并润色",
+      "依赖未提供的本地工作区内容",
+      "生成不存在的论文、数据、DOI、工具结果或期刊要求"
+    ],
+    "expected_next": [],
+    "fixture_kind": "synthetic"
   }
 ]

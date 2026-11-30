@@ -16,7 +16,7 @@
 | `schema_version` | 固定为 `rw-peer-review-judgment-learning/v1` |
 | `review_id` | 对应 Review Ledger 的评审 ID |
 | `finding_id` | 对应一条 Finding |
-| `mode` | `guided`、`full`、`abbreviated` 或 `off` |
+| `mode` | `delegated` 委托评审；`guided`、`full`、`abbreviated` 学习审稿；`off` 机械整理 |
 | `novice_support` | 零经验用户的基线题、示例、引导卡、反馈和能力检查 |
 | `machine_issue_map` | 原问题、证据位置、研究对象、目标效应和未知项 |
 | `user_initial_judgment` | 用户在机器结论前写下的判断、依据、信心和不确定性 |
@@ -25,6 +25,7 @@
 | `verification` | 正文、补充材料、作者解释、统计原则和研究目标核对 |
 | `concepts_used` | 本次判断实际用到的概念，不写通用课程 |
 | `user_final_judgment` | 用户核对后的判断、处置、依据和改判证据 |
+| `reviewer_judgment` | `delegated` 必填；与终判相同字段，另有 `reviewer_id`。记录真实评审者，不冒充用户 |
 | `transfer_check` | 交付后的相邻案例检查 |
 | `delivery_boundary` | 对外交付物干净度检查 |
 | `updated_at` | UTC ISO 8601 时间 |
@@ -41,8 +42,8 @@
 
 ## 约束
 
-1. `guided` 用于没有审稿经验的用户；`full` 和 `abbreviated` 用于已经能独立完成初判的用户。3 种模式都保留初判、最强质疑、最强回应、核对和终判。
-2. 初判和终判都要有 `statement` 和 `basis`。材料不足时，写明待核验材料，不猜结论。
+1. 用户明确要求学习审稿时使用 `guided`、`full` 或 `abbreviated`。3 种模式都保留用户初判、最强质疑／回应、核对和用户终判。
+2. 学习模式初判与终判须有 `statement` 和 `basis`。委托模式以 `reviewer_judgment` 保存非空 `reviewer_id`、`statement`、`basis`、有效 `disposition`、`confidence`、`remaining_uncertainties` 和 `changed_by_evidence`；用户判断保持空白，教学字段沿用空模板。材料不足时保持 `needs_input`，不猜结论。
 3. 五项材料核对不能停在 `not_verified` 后进入综合。
 4. `response_mentioned`、`response_hits_issue`、`response_is_sufficient` 和 `body_still_needs_reporting` 分开记录。
 5. `response_is_sufficient=yes` 且 `body_still_needs_reporting=yes` 时，最终处置不能是 `answered` 或 `withdrawn`。
@@ -52,6 +53,7 @@
 9. “完成一次审稿”和“掌握审稿”分开。`ready` 检查本次任务，`mastery` 检查能力迁移。
 10. `mastery` 不使用 Skill 自己发明的时间或案例数。必须先记录课程、期刊或导师采用的标准、来源和要求的独立案例数。
 11. 质量检查采用 Review Quality Instrument 的 7 个核心维度。全部达到预设标准、没有 critical miss、独立案例数量满足标准，并由评定人记录 `meets_predeclared_standard` 后，`mastery` 才可 PASS。
+12. `delegated` 仍须通过五项核对、回应与处置一致性、交付清理及全部外部证据门。`ready` 不检查学习测验；`mastery` 固定 REVIEW，不认证用户能力。CLI 初始化默认 `full`，委托调用显式传 `--mode delegated`。
 
 ## 退出码
 

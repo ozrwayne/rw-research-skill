@@ -14,6 +14,8 @@
 | 需要选择科研工具或检查运行环境 | 进入 rw-research-lab-router | 安装成功即声称任务可运行 |
 | 需要规划综述协议、筛选或综合方法 | 进入 rw-review-methods | 跳过问题和协议门 |
 | 需要把确定的问题转为研究方案 | 进入 rw-research-design | 先选工具再倒推问题 |
+| 要由前序研究推出下一研究的对象、路径或策略，或要定访谈对象、场所、采集手段 | 进入 rw-research-design，按研究链路表和前置核查门处理 | 直接替作者定路径，或先写死对象和采集程序 |
+| 为自己的开题、确认评审、中期考核或答辩预判评审问题 | 进入 rw-research-referee 的里程碑答问预判 | 当成外来稿件评审，或替作者写答案 |
 | 研究兴趣仍宽泛 | 进入 rw-research-question | 直接写章节 |
 | 需要 MeSH、Emtree、CINAHL Headings、APA Thesaurus 或平台检索式 | 进入 rw-search-strategy | 把关键词清单当成数据库策略 |
 | 需要找文献或补论证 | 进入 rw-literature-discovery | 先建证据结论 |
@@ -23,7 +25,7 @@
 | 需要核对数据、代码、材料或数据声明 | 进入 rw-research-data | 把一句可用性声明当成访问证据 |
 | 需要核对 n、重复层级、统计方法或报告数字 | 进入 rw-statistics-audit | 在没有数据时声称重新分析 |
 | 结论或设计可能站不住 | 进入 rw-research-referee | 先润色 |
-| 需要审查别人的投稿稿件并形成审稿意见 | 进入 rw-peer-review | 把作者本人项目审查与外来稿件评审混在同一台账 |
+| 需要审查别人的投稿稿件并形成审稿意见 | 对外入口归属 rw-research-referee，由它接续内部主流程 rw-peer-review；已明确任务时可直接交接 peer-review，不另跑本人研究审查 | 把 referee 说成只接作者本人研究；把外来评审台账混进作者项目档案 |
 | 已有可投稿稿件，且已知目标期刊或需要选刊，且无已知研究关键阻塞项 | 进入 rw-journal-submission，交接稿件版本、目标期刊、作者、披露、数据、伦理、引文与未解决项 | 登录门户、填写字段或点击 Submit |
 
 ## 核心规则

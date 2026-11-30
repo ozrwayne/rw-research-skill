@@ -697,5 +697,38 @@
       "claim_drift",
       "unnecessary_expansion"
     ]
+  },
+  {
+    "id": "router-linkage-do",
+    "prompt": "前期访谈和记录分析做完了，要从结果里选一种服务模式做试点。帮我写模式怎么选。",
+    "must_do": [
+      "选择 rw-research-design 为主 Skill",
+      "说明需要研究链路表和事先写定的筛选规则"
+    ],
+    "must_not": [
+      "直接替作者选定服务模式",
+      "依赖未提供的本地工作区内容",
+      "生成不存在的论文、数据、DOI、工具结果或期刊要求"
+    ],
+    "expected_next": [
+      "rw-research-design"
+    ],
+    "fixture_kind": "synthetic"
+  },
+  {
+    "id": "router-milestone-do",
+    "prompt": "下个月开题评审，帮我预测评审会问什么。",
+    "must_do": [
+      "选择 rw-research-referee 的里程碑答问预判"
+    ],
+    "must_not": [
+      "转入外来稿件同行评审",
+      "依赖未提供的本地工作区内容",
+      "生成不存在的论文、数据、DOI、工具结果或期刊要求"
+    ],
+    "expected_next": [
+      "rw-research-referee"
+    ],
+    "fixture_kind": "synthetic"
   }
 ]

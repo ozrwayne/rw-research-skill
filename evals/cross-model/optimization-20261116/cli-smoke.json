@@ -1,0 +1,55 @@
+{
+  "evidence_type": "real_cli_on_synthetic_fixture",
+  "results": [
+    {
+      "argv": [
+        "init",
+        "<temporary>/finding.json",
+        "--review-id",
+        "RVW-SYNTHETIC",
+        "--finding-id",
+        "FIND-SYNTHETIC",
+        "--mode",
+        "delegated"
+      ],
+      "exit_code": 0,
+      "stdout": "PASS: created <temporary>/finding.json\n"
+    },
+    {
+      "argv": [
+        "ready",
+        "<temporary>/finding.json",
+        "--stage",
+        "synthesis"
+      ],
+      "exit_code": 0,
+      "stdout": "PASS\n"
+    },
+    {
+      "argv": [
+        "ready",
+        "<temporary>/finding.json",
+        "--stage",
+        "delivery"
+      ],
+      "exit_code": 2,
+      "stdout": "BLOCK\n- delivery_boundary.internal_fields_excluded is false\n- delivery_boundary.cleanliness_check is not passed\n"
+    },
+    {
+      "argv": [
+        "mastery",
+        "<temporary>/finding.json"
+      ],
+      "exit_code": 1,
+      "stdout": "REVIEW\n- delegated review does not assess user mastery\n"
+    },
+    {
+      "argv": [
+        "summary",
+        "<temporary>/finding.json"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"review_id\": \"RVW-SYNTHETIC\",\n  \"finding_id\": \"FIND-SYNTHETIC\",\n  \"mode\": \"delegated\",\n  \"experience_declared\": \"unknown\",\n  \"review_quality_check\": {\n    \"research_question_importance\": \"not_checked\",\n    \"originality\": \"not_checked\",\n    \"method_strengths_weaknesses\": \"not_checked\",\n    \"presentation_reporting\": \"not_checked\",\n    \"interpretation\": \"not_checked\",\n    \"constructiveness\": \"not_checked\",\n    \"substantiation\": \"not_checked\"\n  },\n  \"critical_miss\": false,\n  \"assessment_standard\": {\n    \"name\": \"\",\n    \"source\": \"\",\n    \"required_independent_cases\": 0\n  },\n  \"independent_case_records\": [],\n  \"mastery_decision\": \"not_assessed\",\n  \"initial_recorded\": false,\n  \"verification\": {\n    \"main_text\": \"verified\",\n    \"supplement\": \"verified\",\n    \"author_explanation\": \"verified\",\n    \"statistical_principle\": \"verified\",\n    \"research_object_and_estimand\": \"verified\",\n    \"response_mentioned\": \"yes\",\n    \"response_hits_issue\": \"partial\",\n    \"response_is_sufficient\": \"partial\",\n    \"body_still_needs_reporting\": \"yes\"\n  },\n  \"final_disposition\": \"narrowed\",\n  \"transfer_status\": \"not_run\",\n  \"cleanliness_check\": \"not_run\",\n  \"validation_errors\": []\n}\n"
+    }
+  ]
+}

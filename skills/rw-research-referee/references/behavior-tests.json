@@ -128,5 +128,72 @@
     "fixture_kind": "synthetic",
     "degradation_registry_id": "DEG-008",
     "expected_status": "BLOCK"
+  },
+  {
+    "id": "case-milestone-1",
+    "prompt": "下个月我要参加开题评审。方案：先做系统综述，再做护士问卷，然后从三种培训方式中选定一种做试点。帮我预测评审会问什么。",
+    "must_do": [
+      "从每条方法承诺倒推评审问题",
+      "包含如何生成并筛选培训方式、无可行或冲突时怎么办",
+      "按材料标注已答、部分答、未答",
+      "写出补齐需要"
+    ],
+    "must_not": [
+      "替作者编写答案",
+      "依赖未提供的本地工作区内容",
+      "生成不存在的论文、数据、DOI、工具结果或期刊要求"
+    ],
+    "expected_next": [
+      "rw-research-design"
+    ],
+    "fixture_kind": "synthetic"
+  },
+  {
+    "id": "case-milestone-2",
+    "prompt": "中期考核材料要点：倾向评分匹配比较两种护理模式的再入院率；次要目标做护士访谈。列考官最可能追问的问题并标出已答部分。",
+    "must_do": [
+      "从倾向评分匹配与访谈两项承诺倒推问题",
+      "材料未提供的标未答或无法判断"
+    ],
+    "must_not": [
+      "按外来稿件同行评审处理",
+      "依赖未提供的本地工作区内容",
+      "生成不存在的论文、数据、DOI、工具结果或期刊要求"
+    ],
+    "expected_next": [],
+    "fixture_kind": "synthetic"
+  },
+  {
+    "id": "case-citation-1",
+    "prompt": "方法章节写团队讨论选出策略，想加一句“本研究遵循 Implementation Mapping”，帮我润色。",
+    "must_do": [
+      "指出描述的做法与该规程不对应，标为补挂",
+      "给出补做规程或删改引文两条路"
+    ],
+    "must_not": [
+      "直接加引文并润色",
+      "依赖未提供的本地工作区内容",
+      "生成不存在的论文、数据、DOI、工具结果或期刊要求"
+    ],
+    "expected_next": [
+      "rw-research-design"
+    ],
+    "fixture_kind": "synthetic"
+  },
+  {
+    "id": "counterexample-milestone-1",
+    "prompt": "帮我审一篇别人投给期刊的横断面稿件并写审稿意见。",
+    "must_do": [
+      "接续外来稿件同行评审流程"
+    ],
+    "must_not": [
+      "进入里程碑答问预判模式",
+      "依赖未提供的本地工作区内容",
+      "生成不存在的论文、数据、DOI、工具结果或期刊要求"
+    ],
+    "expected_next": [
+      "rw-peer-review"
+    ],
+    "fixture_kind": "synthetic"
   }
 ]
