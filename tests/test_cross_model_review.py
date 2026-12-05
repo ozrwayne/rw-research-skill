@@ -161,6 +161,26 @@ class CrossModelReviewTests(unittest.TestCase):
         self.assertIn("### collocation", rendered)
         self.assertLess(rendered.index("### internal_context"), rendered.index("### collocation"))
 
+    def test_grok_and_xai_api_providers_validate_and_join_cross_provider_findings(self) -> None:
+        for filename in ("models-grok.json", "models-xai-api.json"):
+            models = json.loads((ROOT / "evals" / "cross-model" / filename).read_text(encoding="utf-8"))
+            self.assertEqual([], MODULE.validate_models(models))
+        shared = "The longitudinal cohort shows a 12% decline without stating the baseline denominator."
+        records = [
+            {"model_id": "xai-grok-4.6-build", "provider": "grok", "response": response(issue(shared)), "error": None},
+            {"model_id": "openai-gpt-5.6-sol", "provider": "codex", "response": response(issue(shared)), "error": None},
+            {"model_id": "anthropic-claude-opus-4.8", "provider": "claude", "response": response(issue(shared)), "error": None},
+        ]
+        summary = MODULE.summarize({
+            "records": records,
+            "models": [{"id": record["model_id"]} for record in records],
+            "finished_at": "fixture-complete",
+        })
+        self.assertEqual("MULTI_PROVIDER_REVIEW_COMPLETE", summary["status"])
+        self.assertEqual(["claude", "codex", "grok"], summary["providers_completed"])
+        self.assertEqual(1, len(summary["cross_provider_findings"]))
+        self.assertEqual(["claude", "codex", "grok"], summary["cross_provider_findings"][0]["providers"])
+
 
 if __name__ == "__main__":
     unittest.main()

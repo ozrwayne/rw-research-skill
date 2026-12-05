@@ -16,6 +16,8 @@ import subprocess
 import tempfile
 import threading
 import time
+import urllib.error
+import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -31,6 +33,8 @@ ROOT = Path(__file__).resolve().parents[1]
 EVAL_ROOT = ROOT / "evals" / "cross-model"
 DEFAULT_FIXTURES = EVAL_ROOT / "fixtures.json"
 DEFAULT_MODELS = EVAL_ROOT / "models.json"
+VALID_PROVIDERS = {"codex", "claude", "grok", "xai_api"}
+DEFAULT_XAI_BASE_URL = "https://api.x.ai/v1"
 CONTEXT_FILES = {
     "rw-claim-audit": ["SKILL.md", "references/method.md", "references/axioms.md", "references/verdicts.md"],
     "rw-revision-patch": ["SKILL.md", "references/method.md", "references/axioms.md", "references/patch-format.md"],
@@ -62,6 +66,14 @@ def atomic_json(path: Path, value: Any) -> None:
     except Exception:
         Path(temp_name).unlink(missing_ok=True)
         raise
+
+
+def find_grok_binary() -> str | None:
+    binary = shutil.which("grok")
+    if binary:
+        return binary
+    fallback = Path.home() / ".grok" / "bin" / "grok"
+    return str(fallback) if fallback.is_file() and os.access(fallback, os.X_OK) else None
 
 
 def command_version(command: str) -> str:
@@ -109,6 +121,43 @@ def provider_preflight(models: list[dict[str, Any]]) -> dict[str, Any]:
         }
         if not ready:
             failures.append("Claude CLI is not logged in; run `claude auth login` once with the Claude subscription")
+    if "grok" in providers:
+        binary = find_grok_binary()
+        logged_in = False
+        detail = ""
+        if binary:
+            if os.environ.get("XAI_API_KEY"):
+                logged_in = True
+                detail = "XAI_API_KEY present"
+            else:
+                try:
+                    result = subprocess.run(
+                        [binary, "models"], capture_output=True, text=True, timeout=15, check=False
+                    )
+                    combined = "\n".join(part for part in (result.stdout, result.stderr) if part).strip()
+                    detail = combined
+                    logged_in = result.returncode == 0 and "not authenticated" not in combined.casefold()
+                except (OSError, subprocess.TimeoutExpired) as exc:
+                    detail = f"{type(exc).__name__}: {exc}"
+        ready = bool(binary and logged_in)
+        checks["grok"] = {
+            "binary": binary or "unavailable",
+            "logged_in": logged_in,
+            "ready": ready,
+            "detail": sanitized_stderr(detail),
+        }
+        if not ready:
+            failures.append("Grok Build CLI is not logged in; run `grok login` or set XAI_API_KEY")
+    if "xai_api" in providers:
+        has_key = bool(os.environ.get("XAI_API_KEY"))
+        base_url = os.environ.get("XAI_BASE_URL", DEFAULT_XAI_BASE_URL)
+        checks["xai_api"] = {
+            "api_key_present": has_key,
+            "base_url": base_url,
+            "ready": has_key,
+        }
+        if not has_key:
+            failures.append("XAI_API_KEY is not set; export XAI_API_KEY to use the official xAI API provider")
     return {"checks": checks, "failures": failures}
 
 
@@ -355,6 +404,145 @@ def run_claude(model: str, prompt: str, schema: dict[str, Any], timeout: int) ->
         }
 
 
+def parse_grok_output(stdout: str) -> tuple[str, dict[str, Any], list[str]]:
+    raw = stdout.strip()
+    if not raw:
+        return "", {}, []
+    try:
+        wrapper = json.loads(raw)
+    except json.JSONDecodeError:
+        return raw, {}, []
+    if not isinstance(wrapper, dict):
+        return raw, {}, []
+    output = (
+        wrapper.get("structured_output")
+        or wrapper.get("result")
+        or wrapper.get("output")
+        or wrapper.get("content")
+    )
+    if output is None:
+        return raw, wrapper.get("usage", {}) if isinstance(wrapper.get("usage"), dict) else {}, []
+    if isinstance(output, (dict, list)):
+        output = json.dumps(output, ensure_ascii=False)
+    usage = wrapper.get("usage", {}) if isinstance(wrapper.get("usage"), dict) else {}
+    model_name = wrapper.get("model")
+    actual_models = [str(model_name)] if isinstance(model_name, str) and model_name else []
+    return str(output), usage, actual_models
+
+
+def run_grok(model: str, prompt: str, schema: dict[str, Any], timeout: int) -> dict[str, Any]:
+    binary = find_grok_binary()
+    if not binary:
+        raise FileNotFoundError("grok binary is unavailable")
+    with tempfile.TemporaryDirectory(prefix="rw-cross-model-grok-") as temp_dir:
+        command = [
+            binary, "-p", prompt, "--model", model, "--output-format", "json",
+            "--json-schema", json.dumps(schema, ensure_ascii=False, separators=(",", ":")),
+            "--tools", "", "--disable-web-search", "--no-subagents", "--no-plan",
+            "--system-prompt-override", "Follow the evaluation prompt. Use no tools. Return only schema-valid JSON.",
+        ]
+        started = time.monotonic()
+        result = subprocess.run(
+            command, cwd=temp_dir, stdin=subprocess.DEVNULL,
+            capture_output=True, text=True, timeout=timeout, check=False,
+        )
+        duration_ms = round((time.monotonic() - started) * 1000)
+        output, usage, actual_models = parse_grok_output(result.stdout)
+        return {
+            "exit_code": result.returncode,
+            "duration_ms": duration_ms,
+            "output": output,
+            "usage": usage,
+            "cost_usd": None,
+            "actual_models": actual_models,
+            "stderr": sanitized_stderr(result.stderr),
+        }
+
+
+def run_xai_api(model: str, prompt: str, schema: dict[str, Any], timeout: int) -> dict[str, Any]:
+    api_key = os.environ.get("XAI_API_KEY", "").strip()
+    if not api_key:
+        raise RuntimeError("XAI_API_KEY is not set")
+    base_url = os.environ.get("XAI_BASE_URL", DEFAULT_XAI_BASE_URL).rstrip("/")
+    endpoint = f"{base_url}/chat/completions"
+    payload = {
+        "model": model,
+        "temperature": 0,
+        "messages": [
+            {"role": "system", "content": "Follow the evaluation prompt. Use no tools. Return only schema-valid JSON."},
+            {"role": "user", "content": prompt},
+        ],
+        "response_format": {
+            "type": "json_schema",
+            "json_schema": {
+                "name": "rw_research_response",
+                "strict": True,
+                "schema": schema,
+            },
+        },
+    }
+    request = urllib.request.Request(
+        endpoint,
+        data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
+        headers={
+            "Authorization": f"Bearer {api_key}",
+            "Content-Type": "application/json",
+            "User-Agent": "rw-research-skill/cross-model",
+        },
+        method="POST",
+    )
+    started = time.monotonic()
+    try:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            body = response.read().decode("utf-8")
+            status = getattr(response, "status", 200)
+    except urllib.error.HTTPError as exc:
+        duration_ms = round((time.monotonic() - started) * 1000)
+        detail = exc.read().decode("utf-8", errors="replace") if hasattr(exc, "read") else str(exc)
+        return {
+            "exit_code": exc.code or 1,
+            "duration_ms": duration_ms,
+            "output": "",
+            "usage": {},
+            "cost_usd": None,
+            "actual_models": [],
+            "stderr": sanitized_stderr(detail),
+        }
+    duration_ms = round((time.monotonic() - started) * 1000)
+    parsed = json.loads(body) if body.strip() else {}
+    choices = parsed.get("choices") if isinstance(parsed, dict) else []
+    content = ""
+    if isinstance(choices, list) and choices:
+        message = choices[0].get("message", {}) if isinstance(choices[0], dict) else {}
+        content = message.get("content") or ""
+    if isinstance(content, (dict, list)):
+        content = json.dumps(content, ensure_ascii=False)
+    actual_model = parsed.get("model") if isinstance(parsed, dict) else None
+    return {
+        "exit_code": 0 if 200 <= status < 300 else status,
+        "duration_ms": duration_ms,
+        "output": str(content),
+        "usage": parsed.get("usage", {}) if isinstance(parsed, dict) else {},
+        "cost_usd": None,
+        "actual_models": [str(actual_model)] if isinstance(actual_model, str) and actual_model else [],
+        "stderr": "",
+    }
+
+
+def collect_cli_versions(models: list[dict[str, Any]]) -> dict[str, str]:
+    providers = {model.get("provider") for model in models}
+    versions: dict[str, str] = {}
+    if "codex" in providers:
+        versions["codex"] = command_version("codex")
+    if "claude" in providers:
+        versions["claude"] = command_version("claude")
+    if "grok" in providers:
+        versions["grok"] = command_version(find_grok_binary() or "grok")
+    if "xai_api" in providers:
+        versions["xai_api"] = os.environ.get("XAI_BASE_URL", DEFAULT_XAI_BASE_URL)
+    return versions
+
+
 def run_one(spec: dict[str, Any], fixture: dict[str, Any], condition: str, repetition: int, timeout: int) -> dict[str, Any]:
     prompt, context = build_prompt(fixture, condition)
     started_at = utc_now()
@@ -375,6 +563,10 @@ def run_one(spec: dict[str, Any], fixture: dict[str, Any], condition: str, repet
             execution = run_codex(spec["model"], prompt, fixture["schema"], timeout)
         elif spec["provider"] == "claude":
             execution = run_claude(spec["model"], prompt, fixture["schema"], timeout)
+        elif spec["provider"] == "grok":
+            execution = run_grok(spec["model"], prompt, fixture["schema"], timeout)
+        elif spec["provider"] == "xai_api":
+            execution = run_xai_api(spec["model"], prompt, fixture["schema"], timeout)
         else:
             raise ValueError(f"unsupported provider: {spec['provider']}")
         record["execution"] = execution
@@ -429,7 +621,7 @@ def validate_inputs(fixtures: list[dict[str, Any]], models: list[dict[str, Any]]
     if len(model_ids) != len(set(model_ids)):
         failures.append("duplicate model id")
     for model in models:
-        if model.get("provider") not in {"codex", "claude"}:
+        if model.get("provider") not in VALID_PROVIDERS:
             failures.append(f"unsupported model provider: {model.get('id')}")
     behavior_prompts: set[str] = set()
     for path in (ROOT / "skills").glob("*/references/behavior-tests.json"):
@@ -617,7 +809,7 @@ def command_run(args: argparse.Namespace) -> int:
         "fixtures_sha256": sha256_text(fixture_path.read_text(encoding="utf-8")),
         "models_file": model_path.name,
         "models_sha256": sha256_text(model_path.read_text(encoding="utf-8")),
-        "cli_versions": {"codex": command_version("codex"), "claude": command_version("claude")},
+        "cli_versions": collect_cli_versions(selected_models),
         "models": selected_models,
         "fixture_ids": [fixture["id"] for fixture in selected_fixtures],
         "records": [],

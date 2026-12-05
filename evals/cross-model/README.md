@@ -4,7 +4,9 @@
 
 - `protocol.md`：范围、门槛和证据边界。
 - `document-review-protocol.md`：真实文档审阅和 provider 平衡规则。
-- `models.json`：模型入口。
+- `models.json`：默认模型入口（Codex 与 Claude）。
+- `models-grok.json`：包含 Grok Build CLI（`grok-4.6`）的多提供者配置。
+- `models-xai-api.json`：包含官方 xAI API（`grok-4.6`，通过 `XAI_API_KEY`）的多提供者配置。
 - `development-fixtures-v1.json`：第一次完整运行使用的开发任务。
 - `fixtures.json`：第 2 组任务。
 - `results/`：完整模型输出、判分和摘要。

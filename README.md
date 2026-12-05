@@ -14,6 +14,7 @@
 <p align="center">研究问题 → 文献 → 证据 → 设计 → 写作 → 核验 → 投稿</p>
 
 <p align="center">
+  <a href="README.en.md"><strong>English README</strong></a> ·
   <a href="#新手从这里开始">快速开始</a> ·
   <a href="#安装">安装</a> ·
   <a href="#常见场景与当前入口">常见场景</a> ·

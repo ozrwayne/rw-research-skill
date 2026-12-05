@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Review one local document across Codex and Claude without model-count voting."""
+"""Review one local document across multiple providers (Codex, Claude, Grok Build, xAI API) without model-count voting."""
 
 from __future__ import annotations
 
@@ -26,7 +26,7 @@ import cross_model_eval as runtime  # noqa: E402
 DEFAULT_MODELS = ROOT / "evals" / "cross-model" / "models.json"
 DEFAULT_SKILLS = ["rw-research-referee", "rw-phd-write", "rw-phd-tone"]
 SKILL_FILES = ["SKILL.md", "references/method.md", "references/axioms.md", "references/acceptance.md"]
-VALID_PROVIDERS = {"codex", "claude"}
+VALID_PROVIDERS = {"codex", "claude", "grok", "xai_api"}
 VALID_SEVERITIES = {"blocker", "major", "minor", "clarification"}
 VALID_VERDICTS = {"pass", "minor_revision", "major_revision", "rebuild", "insufficient_information"}
 VALID_DECISIONS = {"send_as_is", "revise_then_send", "rebuild_before_send", "cannot_decide"}
@@ -199,8 +199,14 @@ def run_one(spec: dict[str, Any], prompt: str, timeout: int) -> dict[str, Any]:
     try:
         if spec["provider"] == "codex":
             execution = runtime.run_codex(spec["model"], prompt, REVIEW_SCHEMA, timeout)
-        else:
+        elif spec["provider"] == "claude":
             execution = runtime.run_claude(spec["model"], prompt, REVIEW_SCHEMA, timeout)
+        elif spec["provider"] == "grok":
+            execution = runtime.run_grok(spec["model"], prompt, REVIEW_SCHEMA, timeout)
+        elif spec["provider"] == "xai_api":
+            execution = runtime.run_xai_api(spec["model"], prompt, REVIEW_SCHEMA, timeout)
+        else:
+            raise ValueError(f"unsupported provider: {spec['provider']}")
         record["execution"] = execution
         if execution["exit_code"] != 0:
             raise RuntimeError(f"model process exited with {execution['exit_code']}")
@@ -400,9 +406,10 @@ def summary_markdown(data: dict[str, Any]) -> str:
     lines = [
         f"# Cross-model document review: {data['run_id']}", "",
         f"Status: `{summary['status']}`", "",
-        "This report does not use model-count voting. A finding is cross-provider only when at least one Codex model "
-        "and Claude anchor the issue to the same quoted text. Agreement among Codex models alone is kept in the "
-        "Codex-family section. Model output is review evidence, not proof that a finding is correct.", "",
+        "This report does not use model-count voting. A finding is cross-provider only when at least two distinct "
+        "providers (such as Codex, Claude, Grok Build, or xAI API) anchor the issue to the same quoted text. "
+        "Agreement among Codex models alone is kept in the Codex-family section. Model output is review evidence, "
+        "not proof that a finding is correct.", "",
         "## Run record", "",
         f"Document: `{data['document_file']}`",
         f"Document SHA-256: `{data['document_sha256']}`",
@@ -472,7 +479,7 @@ def command_run(args: argparse.Namespace) -> int:
         return 2
     providers = {model["provider"] for model in selected}
     if len(providers) < 2 and not args.allow_single_provider:
-        print("document review requires Codex and Claude unless --allow-single-provider is set")
+        print("document review requires at least two distinct providers unless --allow-single-provider is set")
         return 2
     preflight = runtime.provider_preflight(selected)
     if preflight["failures"]:
@@ -504,7 +511,7 @@ def command_run(args: argparse.Namespace) -> int:
         "skills": args.skill,
         "skill_context_sha256": skill_hashes,
         "prompt_sha256": runtime.sha256_text(prompt),
-        "cli_versions": {"codex": runtime.command_version("codex"), "claude": runtime.command_version("claude")},
+        "cli_versions": runtime.collect_cli_versions(selected),
         "models": selected,
         "records": [],
     }
